@@ -77,7 +77,7 @@ textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(-
 
   <section id="review15" class="section">
     <div class="card"><div class="big-title">15-Minute Review</div><p class="helper">This is reality tracking. No shame. Just answer: what did I actually do?</p></div>
-    <div class="card"><div class="card-title">Quick log</div><div class="row"><input id="customLog" placeholder="What did I do?"><select id="logPyramid"><option>Career</option><option>Family</option><option>Health</option><option>Finance</option><option>Spirit</option><option>Creative</option><option>Recovery</option><option>Drift</option></select><button class="btn" onclick="addCustomLog()">Add</button></div></div>
+    <div class="card"><div class="card-title">Quick log</div><div class="row"><input id="customLog" placeholder="What did I do?"><select id="logPyramid"><option>Career</option><option>Family</option><option>Health</option><option>Finance</option><option>Spirit</option><option>Creative</option><option>Recovery</option><option>Admin</option></select><button class="btn" onclick="addCustomLog()">Add</button></div></div>
     <div class="card"><div class="card-title">Today’s 15-minute blocks</div><div id="timeRows" class="time-grid"></div></div>
   </section>
 
@@ -115,7 +115,7 @@ textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(-
 <div class="footer-save"><div class="inner"><button class="btn" onclick="saveAll()">Save</button><button class="btn btn-primary" onclick="renderReviews();showSection('weekly')">Review Inputs</button></div></div>
 
 <script>
-const pyramids={Career:{color:'career',why:'Stable income, meaningful leadership, executive momentum.'},Family:{color:'family',why:'Presence with Reign, support for Melanie, strength for the twins.'},Health:{color:'health',why:'Energy, discipline, strength, nervous system stability.'},Finance:{color:'finance',why:'Runway, security, wealth building, calm decisions.'},Spirit:{color:'spirit',why:'Grounding, faith, gratitude, values, perspective.'},Creative:{color:'creative',why:'Ideas, expression, inspiration, problem solving.'},Recovery:{color:'recovery',why:'Sleep, reflection, grief, rest, emotional regulation.'},Drift:{color:'drift',why:'Not bad. Just data showing where attention leaked.'}};
+const pyramids={Career:{color:'career',why:'Stable income, meaningful leadership, executive momentum.'},Family:{color:'family',why:'Presence with Reign, support for Melanie, strength for the twins.'},Health:{color:'health',why:'Energy, discipline, strength, nervous system stability.'},Finance:{color:'finance',why:'Runway, security, wealth building, calm decisions.'},Spirit:{color:'spirit',why:'Grounding, faith, gratitude, values, perspective.'},Creative:{color:'creative',why:'Ideas, expression, inspiration, problem solving.'},Recovery:{color:'recovery',why:'Sleep, reflection, grief, rest, emotional regulation.'},Admin:{color:'drift',why:'Not bad. Just data showing where attention leaked.'}};
 let state={date:new Date().toISOString().slice(0,10),xp:0,missions:[],logs:[],morning:{},evening:{}};
 const storeKey='fortitudine_os_v2_'+state.date;
 function load(){const raw=localStorage.getItem(storeKey);if(raw){state=JSON.parse(raw);} updateXP();fillFields();renderMissions();renderPlanner();renderTimeRows();renderPyramids();renderReviews();}
@@ -136,10 +136,10 @@ function toggleQuest(id,i,checked){const m=state.missions.find(x=>x.id==id);m.qu
 function deleteMission(id){state.missions=state.missions.filter(m=>m.id!=id);saveAll();renderMissions();renderPlanner()}
 function planMission(id,slot){const m=state.missions.find(x=>x.id==id);m.slot=slot;saveAll();renderPlanner();showSection('planner')}
 function renderPlanner(){['Morning','Afternoon','Evening'].forEach(slot=>{const el=document.getElementById('slot'+slot);if(!el)return;el.innerHTML=`<h3>${slot}</h3>`;state.missions.filter(m=>m.slot===slot).forEach(m=>{const d=document.createElement('div');d.className='planned';d.innerHTML=`<div class="top"><div><div class="planned-title">${escapeHtml(m.title)}</div><span class="pill ${pyramidClass(m.pyramid)}">${m.pyramid}</span></div><div class="planned-time">${m.minutes}m</div></div><div class="mission-meta">Next: ${(m.quests.find(q=>!q.done)?.text)||'Complete'}</div>`;el.appendChild(d)})})}
-function renderTimeRows(){const el=document.getElementById('timeRows');el.innerHTML='';for(let h=6;h<=22;h++){for(let m=0;m<60;m+=15){const label=formatTime(h,m);const row=document.createElement('div');row.className='time-row';const entries=state.logs.filter(l=>l.time===label);row.innerHTML=`<div class="time-label">${label}</div><div class="time-cell" id="cell-${h}-${m}"><button class="quick-chip" onclick="quickLog('${label}','Career','Deep Work')">Deep Work</button><button class="quick-chip" onclick="quickLog('${label}','Family','Family')">Family</button><button class="quick-chip" onclick="quickLog('${label}','Health','Health')">Health</button><button class="quick-chip" onclick="quickLog('${label}','Admin','Admin')">Admin</button><button class="quick-chip" onclick="quickLog('${label}','Recovery','Recovery')">Recovery</button><button class="quick-chip" onclick="quickLog('${label}','Drift','Scroll / Drift')">Scroll</button><div style="width:100%">${entries.map(e=>`<div class="log-entry"><span class="pill ${pyramidClass(e.pyramid)}">${e.pyramid}</span> ${escapeHtml(e.text)}</div>`).join('')}</div></div>`;el.appendChild(row)}}}
+function renderTimeRows(){const el=document.getElementById('timeRows');el.innerHTML='';for(let h=6;h<=22;h++){for(let m=0;m<60;m+=15){const label=formatTime(h,m);const row=document.createElement('div');row.className='time-row';const entries=state.logs.filter(l=>l.time===label);row.innerHTML=`<div class="time-label">${label}</div><div class="time-cell" id="cell-${h}-${m}"><button class="quick-chip" onclick="quickLog('${label}','Career','Deep Work')">Deep Work</button><button class="quick-chip" onclick="quickLog('${label}','Family','Family')">Family</button><button class="quick-chip" onclick="quickLog('${label}','Health','Health')">Health</button><button class="quick-chip" onclick="quickLog('${label}','Admin','Admin')">Admin</button><button class="quick-chip" onclick="quickLog('${label}','Recovery','Recovery')">Recovery</button><button class="quick-chip" onclick="quickLog('${label}','Admin','Recovery / Admin')">Recovery</button><div style="width:100%">${entries.map(e=>`<div class="log-entry"><span class="pill ${pyramidClass(e.pyramid)}">${e.pyramid}</span> ${escapeHtml(e.text)}</div>`).join('')}</div></div>`;el.appendChild(row)}}}
 function quickLog(time,pyramid,text){state.logs=state.logs.filter(l=>!(l.time===time));state.logs.push({time,pyramid,text});saveAll();renderTimeRows();renderReviews()}
 function addCustomLog(){const text=val('customLog').trim();if(!text)return;const now=new Date();const rounded=Math.floor(now.getMinutes()/15)*15;quickLog(formatTime(now.getHours(),rounded),val('logPyramid'),text);setVal('customLog','')}
-function renderPyramids(){const el=document.getElementById('pyramidList');el.innerHTML='';Object.entries(pyramids).filter(([k])=>k!=='Drift').forEach(([name,p])=>{const count=state.missions.filter(m=>m.pyramid===name).length;const done=state.missions.filter(m=>m.pyramid===name&&m.quests.length&&m.quests.every(q=>q.done)).length;const d=document.createElement('div');d.className='metric';d.innerHTML=`<span class="pill p-${p.color}">${name}</span><p class="helper" style="margin-top:10px">${p.why}</p><div class="bar"><div class="fill" style="width:${count?Math.round(done/count*100):0}%;background:var(--${p.color})"></div></div><div class="mission-meta">${done}/${count} missions complete</div>`;el.appendChild(d)})}
+function renderPyramids(){const el=document.getElementById('pyramidList');el.innerHTML='';Object.entries(pyramids).filter(([k])=>k!=='Admin').forEach(([name,p])=>{const count=state.missions.filter(m=>m.pyramid===name).length;const done=state.missions.filter(m=>m.pyramid===name&&m.quests.length&&m.quests.every(q=>q.done)).length;const d=document.createElement('div');d.className='metric';d.innerHTML=`<span class="pill p-${p.color}">${name}</span><p class="helper" style="margin-top:10px">${p.why}</p><div class="bar"><div class="fill" style="width:${count?Math.round(done/count*100):0}%;background:var(--${p.color})"></div></div><div class="mission-meta">${done}/${count} missions complete</div>`;el.appendChild(d)})}
 function renderReviews(){saveAll();const done=state.missions.filter(m=>m.quests.length&&m.quests.every(q=>q.done)).length;document.getElementById('mDone').textContent=done;document.getElementById('mLogs').textContent=state.logs.length;document.getElementById('mAlign').textContent=state.evening.alignment||'-';const summary=`<strong>Brain dump:</strong> ${escapeHtml(state.morning.brainDump||'')}<br><strong>Top 3:</strong> ${[state.morning.top1,state.morning.top2,state.morning.top3].filter(Boolean).map(escapeHtml).join(' · ')}<br><strong>Control:</strong> ${escapeHtml(state.morning.control||'')}<br><strong>Win:</strong> ${escapeHtml(state.evening.win||'')}<br><strong>Tomorrow:</strong> ${escapeHtml(state.evening.tomorrow||'')}`;document.getElementById('dailySummary').innerHTML=summary;const counts={};state.logs.forEach(l=>counts[l.pyramid]=(counts[l.pyramid]||0)+15);const bars=document.getElementById('pyramidBars');bars.innerHTML='';const max=Math.max(15,...Object.values(counts));Object.entries(pyramids).forEach(([p,obj])=>{const mins=counts[p]||0;const div=document.createElement('div');div.style.marginBottom='12px';div.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span class="pill ${pyramidClass(p)}">${p}</span><span class="mission-meta">${mins} min</span></div><div class="bar"><div class="fill" style="width:${Math.round(mins/max*100)}%;background:var(--${obj.color})"></div></div>`;bars.appendChild(div)});const exportText=`FORTITUDINE DAILY REVIEW - ${state.date}\n\nMORNING\nBrain dump: ${state.morning.brainDump||''}\nEnergy: ${state.morning.energy||''}\nTop 3: ${[state.morning.top1,state.morning.top2,state.morning.top3].filter(Boolean).join(' | ')}\nControl: ${state.morning.control||''}\n\nMISSIONS\n${state.missions.map(m=>`- [${m.quests.every(q=>q.done)?'x':' '}] ${m.pyramid}: ${m.title} (${m.minutes}m)`).join('\n')}\n\n15-MINUTE LOGS\n${state.logs.map(l=>`${l.time} - ${l.pyramid}: ${l.text}`).join('\n')}\n\nEVENING\nWin: ${state.evening.win||''}\nDrained: ${state.evening.drained||''}\nTomorrow: ${state.evening.tomorrow||''}\nRelease: ${state.evening.release||''}\nAlignment: ${state.evening.alignment||''}/10\n\nXP: ${state.xp||0}`;document.getElementById('exportBox').value=exportText;localStorage.setItem(storeKey,JSON.stringify(state));}
 function copyExport(){navigator.clipboard.writeText(document.getElementById('exportBox').value)}
 function formatTime(h,m){const ampm=h>=12?'pm':'am';let hh=h%12;if(hh===0)hh=12;return `${hh}:${String(m).padStart(2,'0')}${ampm}`}
@@ -147,5 +147,81 @@ function escapeHtml(str){return String(str).replace(/[&<>'"]/g,s=>({'&':'&amp;',
 document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 load();
 </script>
+
+<div class="card">
+  <div class="card-title">15 Minute Life Log</div>
+  <div class="row">
+    <select id="life-category">
+      <option>Career</option>
+      <option>Family</option>
+      <option>Health</option>
+      <option>Finance</option>
+      <option>Creative</option>
+      <option>Recovery</option>
+      <option>Spiritual</option>
+      <option>Admin</option>
+    </select>
+  </div>
+  <div class="row">
+    <textarea id="life-activity" rows="3" placeholder="What are you doing right now?"></textarea>
+  </div>
+  <div class="row">
+    <button class="btn btn-primary btn-sm" onclick="startVoiceLog()">🎤 Tap Mic</button>
+    <button class="btn btn-sm" onclick="saveLifeLog()">Save Log</button>
+  </div>
+  <div id="life-log-list" style="margin-top:1rem"></div>
+</div>
+
+<script>
+let lifeLogs = JSON.parse(localStorage.getItem('lifeLogs') || '[]');
+
+function renderLifeLogs(){
+  const el = document.getElementById('life-log-list');
+  if(!el) return;
+  el.innerHTML = '';
+  lifeLogs.slice().reverse().forEach(log=>{
+    const d = document.createElement('div');
+    d.style.cssText = 'padding:.5rem 0;border-bottom:1px solid #2a2a2a;font-size:12px;';
+    d.innerHTML = `<strong>${log.category}</strong> · ${log.time}<br>${log.activity}`;
+    el.appendChild(d);
+  });
+}
+
+function saveLifeLog(){
+  const category = document.getElementById('life-category').value;
+  const activity = document.getElementById('life-activity').value.trim();
+  if(!activity) return;
+
+  const now = new Date();
+  const time = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  lifeLogs.push({category, activity, time});
+  localStorage.setItem('lifeLogs', JSON.stringify(lifeLogs));
+
+  document.getElementById('life-activity').value = '';
+  renderLifeLogs();
+}
+
+function startVoiceLog(){
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    alert('Voice recognition not supported in this browser.');
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.start();
+
+  recognition.onresult = function(event){
+    const transcript = event.results[0][0].transcript;
+    document.getElementById('life-activity').value = transcript;
+  };
+}
+
+window.addEventListener('load', renderLifeLogs);
+</script>
+
 </body>
 </html>
