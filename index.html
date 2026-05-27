@@ -1,839 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORTITUDINE — The Game</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FORTITUDINE OS V2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--bg2:#141414;--bg3:#1c1c1c;--border:#2a2a2a;--border2:#333;--text:#f0ede8;--text2:#a09d98;--text3:#5a5754;--accent:#c8a96e;--accent2:#8b6d3a;--danger:#d85a30;--success:#1d9e75;--warning:#ba7517;--info:#378add;--purple:#7f77dd;--teal:#0f8a6e;--r:8px;}
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
-.app{max-width:760px;margin:0 auto;padding:1rem;min-height:100vh;}
-.hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:.75rem 0 1.25rem;border-bottom:1px solid var(--border);margin-bottom:1.25rem;}
-.hdr-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.12em;color:var(--accent);line-height:1;}
-.hdr-sub{font-size:10px;color:var(--text3);letter-spacing:.14em;text-transform:uppercase;margin-top:2px;}
-.hdr-right{text-align:right;}
-.hdr-date{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;}
-.score-badge{display:inline-flex;align-items:center;gap:4px;background:var(--accent2);color:var(--accent);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.08em;padding:2px 10px;border-radius:4px;margin-top:4px;}
-.user-toggle{display:flex;gap:6px;margin-bottom:1rem;}
-.u-btn{padding:5px 14px;border:1px solid var(--border2);border-radius:20px;font-size:12px;cursor:pointer;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s;}
-.u-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500;}
-.nav{display:flex;gap:4px;margin-bottom:1.25rem;flex-wrap:wrap;}
-.nav-btn{padding:6px 12px;border:1px solid var(--border);border-radius:4px;background:transparent;font-size:11px;cursor:pointer;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase;transition:all .15s;}
-.nav-btn:hover{border-color:var(--border2);color:var(--text2);}
-.nav-btn.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500;}
-.section{display:none;}.section.active{display:block;}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:.875rem;}
-.card-title{font-size:10px;color:var(--text3);margin-bottom:.875rem;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:.875rem;}
-.metric{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;}
-.metric-label{font-size:10px;color:var(--text3);margin-bottom:3px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;}
-.metric-value{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;color:var(--text);}
-.metric-value.danger{color:var(--danger);}.metric-value.warning{color:var(--warning);}.metric-value.success{color:var(--success);}
-input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font-size:13px;padding:8px 10px;border:1px solid var(--border2);border-radius:4px;background:var(--bg3);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;}
-input:focus,select:focus,textarea:focus{border-color:var(--accent2);}
-textarea{resize:none;line-height:1.6;}
-label{font-size:11px;color:var(--text3);margin-bottom:4px;display:block;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;}
-.row{display:flex;gap:8px;margin-bottom:.6rem;}
-.btn{padding:7px 14px;border:1px solid var(--border2);border-radius:4px;background:transparent;font-size:12px;cursor:pointer;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s;}
-.btn:hover{border-color:var(--text3);color:var(--text);}
-.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500;}
-.btn-primary:hover{background:var(--accent2);border-color:var(--accent2);}
-.btn-sm{padding:4px 10px;font-size:11px;}
-.btn-danger{background:rgba(216,90,48,.15);color:var(--danger);border-color:var(--danger);}
-.energy-row{display:flex;gap:5px;flex-wrap:wrap;margin:.4rem 0;}
-.e-btn{width:34px;height:34px;border-radius:4px;border:1px solid var(--border2);background:transparent;font-size:12px;cursor:pointer;color:var(--text3);font-family:'DM Mono',monospace;transition:all .15s;}
-.e-btn:hover{border-color:var(--accent2);color:var(--text);}
-.e-btn.sel{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500;}
-.divider{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;margin:1rem 0 .5rem;border-top:1px solid var(--border);padding-top:.75rem;}
-.save-ok{font-size:11px;color:var(--success);display:none;margin-left:8px;font-family:'DM Mono',monospace;}
-.aff-box{font-size:15px;color:var(--accent);line-height:1.7;padding:1rem 1.25rem;background:var(--bg3);border-radius:var(--r);border-left:3px solid var(--accent);font-style:italic;margin-bottom:.875rem;}
-.checklist-item{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);}
-.checklist-item:last-child{border-bottom:none;}
-.checklist-item input[type=checkbox]{margin-top:3px;flex-shrink:0;accent-color:var(--accent);}
-.cl-label{font-size:13px;color:var(--text);}
-.cl-label.done{text-decoration:line-through;color:var(--text3);}
-.badge{font-size:10px;padding:2px 8px;border-radius:3px;font-weight:500;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.04em;}
-.b-active{background:rgba(29,158,117,.15);color:var(--success);}
-.b-pending{background:rgba(186,117,23,.15);color:var(--warning);}
-.b-cold{background:var(--bg3);color:var(--text3);}
-.pipeline-item{padding:.7rem 0;border-bottom:1px solid var(--border);}
-.pipeline-item:last-child{border-bottom:none;}
-.p-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;}
-.p-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
-.p-next{font-size:11px;color:var(--text3);margin-top:3px;font-family:'DM Mono',monospace;}
-.runway-bar{height:6px;border-radius:3px;background:var(--bg3);margin:8px 0;overflow:hidden;}
-.runway-fill{height:100%;border-radius:3px;transition:width .4s;}
-.pyramid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:1rem;}
-.pyramid-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.875rem 1rem;cursor:pointer;transition:all .15s;}
-.pyramid-card:hover{border-color:var(--border2);transform:translateY(-1px);}
-.p-icon{font-size:22px;margin-bottom:.4rem;}
-.p-card-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:.5rem;}
-.progress-bar{height:4px;border-radius:2px;background:var(--bg3);margin:.4rem 0;overflow:hidden;}
-.progress-fill{height:100%;border-radius:2px;transition:width .4s;}
-.p-score{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;}
-.pyramid-detail{display:none;}.pyramid-detail.show{display:block;}
-.level-block{border:1px solid var(--border);border-radius:var(--r);margin-bottom:.75rem;overflow:hidden;}
-.level-header{display:flex;align-items:center;justify-content:space-between;padding:.6rem .875rem;background:var(--bg3);cursor:pointer;}
-.level-header-left{display:flex;align-items:center;gap:8px;}
-.level-num-badge{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.06em;padding:1px 8px;border-radius:3px;}
-.level-name{font-size:12px;color:var(--text2);}
-.level-body{padding:.75rem .875rem;display:none;}
-.level-body.open{display:block;}
-.task-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);}
-.task-item:last-child{border-bottom:none;}
-.task-item input[type=checkbox]{margin-top:3px;flex-shrink:0;accent-color:var(--accent);}
-.task-label{font-size:13px;color:var(--text);flex:1;}
-.task-label.done{text-decoration:line-through;color:var(--text3);}
-.subtask-list{margin-left:20px;margin-top:4px;}
-.subtask-item{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;color:var(--text2);}
-.subtask-item input[type=checkbox]{accent-color:var(--accent2);}
-.subtask-label.done{text-decoration:line-through;color:var(--text3);}
-.add-subtask-row{display:flex;gap:6px;margin-top:5px;}
-.add-subtask-row input{flex:1;font-size:12px;padding:4px 8px;}
-.add-task-row{display:flex;gap:6px;margin-top:.5rem;}
-.time-block{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:.75rem .875rem;margin-bottom:.5rem;}
-.tb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem;}
-.tb-title{font-size:13px;font-weight:500;color:var(--text);}
-.tb-pillar-tag{font-size:10px;padding:2px 8px;border-radius:3px;font-family:'DM Mono',monospace;text-transform:uppercase;font-weight:500;}
-.tb-meta{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;}
-.r-btn{width:26px;height:26px;border-radius:4px;border:1px solid var(--border2);background:transparent;font-size:11px;cursor:pointer;color:var(--text3);font-family:'DM Mono',monospace;transition:all .15s;}
-.r-btn.sel{background:var(--accent);color:var(--bg);border-color:var(--accent);}
-.tb-rating{display:flex;gap:4px;margin-top:.4rem;align-items:center;}
-.streak-row{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0;}
-.streak-day{width:32px;height:32px;border-radius:4px;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);}
-.streak-day.done{background:var(--accent);color:var(--bg);border-color:var(--accent);}
-.streak-day.today{border-color:var(--accent2);color:var(--accent2);}
-.grief-prompt{background:var(--bg3);border-left:3px solid var(--text3);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin-bottom:.5rem;font-size:13px;color:var(--text2);line-height:1.7;font-style:italic;}
-.grief-btn{width:34px;height:34px;border-radius:4px;border:1px solid var(--border2);background:transparent;font-size:12px;cursor:pointer;color:var(--text3);font-family:'DM Mono',monospace;transition:all .15s;}
-.grief-btn.sel{background:var(--text3);color:var(--bg);border-color:var(--text3);}
-.cal-event{display:flex;gap:10px;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--border);}
-.cal-event:last-child{border-bottom:none;}
-.cal-time{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;min-width:75px;padding-top:2px;}
-.cal-title{font-size:13px;color:var(--text);}
-.cal-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px;}
-.cal-tag{font-size:10px;padding:1px 6px;border-radius:3px;font-family:'DM Mono',monospace;margin-left:6px;}
-/* PROJECTS */
-.project-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:.75rem;}
-.project-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.5rem;}
-.project-title{font-size:15px;font-weight:500;color:var(--text);}
-.project-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:.5rem;}
-.project-due{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;}
-.project-due.overdue{color:var(--danger);}
-.project-tasks{margin-top:.5rem;}
-.proj-task-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);}
-.proj-task-item:last-child{border-bottom:none;}
-.proj-task-item input[type=checkbox]{margin-top:3px;accent-color:var(--accent);}
-.proj-task-label{font-size:13px;color:var(--text);flex:1;}
-.proj-task-label.done{text-decoration:line-through;color:var(--text3);}
-.proj-subtask-list{margin-left:20px;margin-top:3px;}
-.proj-subtask-item{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px;color:var(--text2);}
-.proj-subtask-item input[type=checkbox]{accent-color:var(--accent2);}
-.xp-bar-wrap{background:var(--bg3);border-radius:3px;height:6px;overflow:hidden;margin:.4rem 0;}
-.xp-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s;}
-.week-pillar-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);}
-.week-pillar-row:last-child{border-bottom:none;}
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+:root{
+  --bg:#080808;--panel:#131313;--panel2:#1d1d1d;--line:#2d2d2d;--line2:#3b3b3b;
+  --text:#f2eee8;--muted:#9b968f;--dim:#5e5a54;--gold:#c8a96e;--gold2:#8b6d3a;
+  --career:#1d9e75;--family:#d85a30;--health:#0f8a6e;--finance:#378add;--spirit:#ba7517;--creative:#7f77dd;--recovery:#8f8f8f;--drift:#555;
+  --danger:#d85a30;--success:#1d9e75;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+.app{max-width:920px;margin:0 auto;padding:18px 14px 80px}
+.header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:16px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.12em;color:var(--gold);line-height:.9}
+.sub{font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-top:6px;font-family:'DM Mono',monospace}
+.date{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;text-align:right}.xp{display:inline-block;margin-top:8px;background:#2a2114;border:1px solid var(--gold2);color:var(--gold);padding:5px 10px;border-radius:999px;font-family:'DM Mono',monospace;font-size:11px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}.nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:999px;font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.nav button.active{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
+.section{display:none}.section.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.card-title{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}.big-title{font-family:'Bebas Neue',sans-serif;color:var(--gold);font-size:30px;letter-spacing:.08em;margin-bottom:8px}.helper{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:12px}
+textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;color:var(--text);padding:10px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none}textarea{resize:vertical;min-height:82px;line-height:1.5}input:focus,textarea:focus,select:focus{border-color:var(--gold2)}label{display:block;font-family:'DM Mono',monospace;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.09em;margin:10px 0 5px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.btn{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:8px;padding:10px 12px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}.btn:hover{color:var(--text);border-color:var(--muted)}.btn-primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}.btn-small{padding:7px 9px;font-size:12px}.btn-danger{border-color:var(--danger);color:var(--danger)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}.metric-label{font-family:'DM Mono',monospace;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.metric-value{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.04em;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em}.p-career{background:#1d9e7520;color:var(--career)}.p-family{background:#d85a3020;color:var(--family)}.p-health{background:#0f8a6e20;color:var(--health)}.p-finance{background:#378add20;color:var(--finance)}.p-spirit{background:#ba751720;color:var(--spirit)}.p-creative{background:#7f77dd20;color:var(--creative)}.p-recovery{background:#8f8f8f20;color:var(--recovery)}.p-drift{background:#55555530;color:#aaa}.mission{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}.mission-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.mission-title{font-weight:700;font-size:14px}.mission-meta{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;margin-top:4px}.quest{display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--line);padding:8px 0 0;margin-top:8px}.quest input{width:auto;margin-top:3px;accent-color:var(--gold)}.quest.done span{text-decoration:line-through;color:var(--dim)}.mission-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.slot{background:var(--panel2);border:1px dashed var(--line2);border-radius:12px;padding:12px;min-height:120px}.slot h3{font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:22px;color:var(--gold);margin-bottom:8px}.planned{background:#0e0e0e;border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px}.planned .top{display:flex;justify-content:space-between;gap:8px}.planned-title{font-weight:700;font-size:13px}.planned-time{font-family:'DM Mono',monospace;color:var(--muted);font-size:11px}.time-grid{display:grid;grid-template-columns:70px 1fr;gap:8px}.time-row{display:contents}.time-label{font-family:'DM Mono',monospace;color:var(--dim);font-size:11px;padding-top:8px}.time-cell{background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:7px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.quick-chip{border:1px solid var(--line2);background:#0f0f0f;color:var(--muted);border-radius:999px;padding:5px 8px;font-size:11px;cursor:pointer}.quick-chip:hover{border-color:var(--gold2);color:var(--text)}.log-entry{font-size:12px;color:var(--text);margin-top:4px}.divider{height:1px;background:var(--line);margin:14px 0}.quote{font-size:18px;color:var(--gold);font-style:italic;line-height:1.5;background:var(--panel2);border-left:3px solid var(--gold);padding:14px;border-radius:0 10px 10px 0}.doneMsg{display:none;color:var(--success);font-size:12px;margin-left:8px}.weekly-list{font-size:13px;color:var(--muted);line-height:1.7}.bar{height:8px;background:#222;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:var(--gold);width:0}.footer-save{position:fixed;bottom:0;left:0;right:0;background:#070707e8;border-top:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px;display:flex;justify-content:center;z-index:20}.footer-save .inner{max-width:920px;width:100%;display:flex;gap:8px}.footer-save button{flex:1}@media(max-width:700px){.brand{font-size:34px}.header{align-items:flex-start}.row{flex-direction:column;align-items:stretch}.time-grid{grid-template-columns:58px 1fr}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="hdr">
-  <div><div class="hdr-title">FORTITUDINE</div><div class="hdr-sub">The Game</div></div>
-  <div class="hdr-right">
-    <div class="hdr-date" id="hdr-date"></div>
-    <div class="score-badge"><i class="ti ti-bolt"></i> <span id="total-xp">0</span> XP</div>
+  <div class="header">
+    <div><div class="brand">FORTITUDINE</div><div class="sub">OS V2 · Alignment over busyness</div></div>
+    <div><div class="date" id="todayDate"></div><div class="xp"><span id="xp">0</span> XP</div></div>
   </div>
-</div>
-<div class="user-toggle">
-  <button class="u-btn active" onclick="setUser('Hagan',this)">Hagan</button>
-  <button class="u-btn" onclick="setUser('Mel',this)">Mel</button>
-</div>
-<div class="nav">
-  <button class="nav-btn active" onclick="show('morning',this)">Morning</button>
-  <button class="nav-btn" onclick="show('evening',this)">Evening</button>
-  <button class="nav-btn" onclick="show('pyramids',this)">Pyramids</button>
-  <button class="nav-btn" onclick="show('time',this)">Time</button>
-  <button class="nav-btn" onclick="show('pipeline',this)">Pipeline</button>
-  <button class="nav-btn" onclick="show('finance',this)">Finance</button>
-  <button class="nav-btn" onclick="show('family',this)">Family</button>
-  <button class="nav-btn" onclick="show('projects',this)">Projects</button>
-  <button class="nav-btn" onclick="show('calendar',this)">Calendar</button>
-  <button class="nav-btn" onclick="show('grief',this)">Recovery</button>
+
+  <div class="nav" id="nav">
+    <button class="active" data-sec="morning">Morning</button>
+    <button data-sec="missions">Missions</button>
+    <button data-sec="planner">Planner</button>
+    <button data-sec="review15">15 Min</button>
+    <button data-sec="evening">Evening</button>
+    <button data-sec="weekly">Weekly</button>
+    <button data-sec="pyramids">Pyramids</button>
+  </div>
+
+  <section id="morning" class="section active">
+    <div class="card"><div class="big-title">Morning Reset</div><p class="helper">Open this before email, LinkedIn, or scrolling. The goal is to land your brain before the day starts.</p><div class="quote">My job today is not to solve my whole life. My job is to move forward with control, presence, and discipline.</div></div>
+    <div class="card">
+      <div class="card-title">1 · Brain dump</div>
+      <label>What is racing through my head right now?</label>
+      <textarea id="brainDump" placeholder="Dump everything here. No structure. No judgement."></textarea>
+      <label>Morning energy 1 to 10</label>
+      <select id="morningEnergy"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+    </div>
+    <div class="card">
+      <div class="card-title">2 · Top 3</div>
+      <input id="top1" placeholder="Priority 1" style="margin-bottom:8px"><input id="top2" placeholder="Priority 2" style="margin-bottom:8px"><input id="top3" placeholder="Priority 3">
+      <label>One thing I can control today</label><input id="control" placeholder="Example: 90 minutes of job search before checking email">
+      <div style="margin-top:12px"><button class="btn btn-primary" onclick="completeMorning()">Complete morning reset +20 XP</button><span class="doneMsg" id="morningSaved">Saved</span></div>
+    </div>
+  </section>
+
+  <section id="missions" class="section">
+    <div class="card"><div class="big-title">Daily Missions</div><p class="helper">Choose the missions that move your life forward today. Break them down until they feel almost too easy.</p><button class="btn btn-primary" onclick="generateDefaultMissions()">Generate today’s starter missions</button></div>
+    <div class="card">
+      <div class="card-title">Create mission</div>
+      <div class="row"><input id="missionTitle" placeholder="Mission name"><select id="missionPyramid"><option>Career</option><option>Family</option><option>Health</option><option>Finance</option><option>Spirit</option><option>Creative</option><option>Recovery</option></select></div>
+      <div class="row" style="margin-top:8px"><input id="missionMinutes" type="number" placeholder="Minutes" value="15"><button class="btn" onclick="addMission()">Add Mission</button></div>
+    </div>
+    <div id="missionList"></div>
+  </section>
+
+  <section id="planner" class="section">
+    <div class="card"><div class="big-title">Daily Planner</div><p class="helper">Place missions into the day. This is the game board. Do not overfill it.</p></div>
+    <div class="grid"><div class="slot" id="slotMorning"><h3>Morning</h3></div><div class="slot" id="slotAfternoon"><h3>Afternoon</h3></div><div class="slot" id="slotEvening"><h3>Evening</h3></div></div>
+  </section>
+
+  <section id="review15" class="section">
+    <div class="card"><div class="big-title">15-Minute Review</div><p class="helper">This is reality tracking. No shame. Just answer: what did I actually do?</p></div>
+    <div class="card"><div class="card-title">Quick log</div><div class="row"><input id="customLog" placeholder="What did I do?"><select id="logPyramid"><option>Career</option><option>Family</option><option>Health</option><option>Finance</option><option>Spirit</option><option>Creative</option><option>Recovery</option><option>Drift</option></select><button class="btn" onclick="addCustomLog()">Add</button></div></div>
+    <div class="card"><div class="card-title">Today’s 15-minute blocks</div><div id="timeRows" class="time-grid"></div></div>
+  </section>
+
+  <section id="evening" class="section">
+    <div class="card"><div class="big-title">Evening Shutdown</div><p class="helper">Close the loops so your brain does not carry them into bed.</p></div>
+    <div class="card">
+      <label>Biggest win today</label><input id="win" placeholder="What moved forward?">
+      <label>What drained me?</label><input id="drained" placeholder="Be honest">
+      <label>What needs attention tomorrow?</label><input id="tomorrow" placeholder="One or two things">
+      <label>What do I need to stop carrying tonight?</label><textarea id="release" placeholder="Put it down here."></textarea>
+      <label>Overall alignment today 1 to 10</label><select id="alignment"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      <div style="margin-top:12px"><button class="btn btn-primary" onclick="completeEvening()">Close the day +25 XP</button><span class="doneMsg" id="eveningSaved">Saved</span></div>
+    </div>
+  </section>
+
+  <section id="weekly" class="section">
+    <div class="card"><div class="big-title">Review</div><p class="helper">This page shows what your inputs are telling you. Use it daily at night and weekly on Sunday.</p><button class="btn btn-primary" onclick="renderReviews()">Refresh Review</button></div>
+    <div class="grid">
+      <div class="metric"><div class="metric-label">XP</div><div class="metric-value" id="mXP">0</div></div>
+      <div class="metric"><div class="metric-label">Missions Done</div><div class="metric-value" id="mDone">0</div></div>
+      <div class="metric"><div class="metric-label">15m Logs</div><div class="metric-value" id="mLogs">0</div></div>
+      <div class="metric"><div class="metric-label">Alignment</div><div class="metric-value" id="mAlign">-</div></div>
+    </div>
+    <div class="card"><div class="card-title">Today’s summary</div><div id="dailySummary" class="weekly-list"></div></div>
+    <div class="card"><div class="card-title">Time by pyramid</div><div id="pyramidBars"></div></div>
+    <div class="card"><div class="card-title">Export / copy review</div><textarea id="exportBox" style="min-height:200px"></textarea><button class="btn" onclick="copyExport()" style="margin-top:8px">Copy review</button></div>
+  </section>
+
+  <section id="pyramids" class="section">
+    <div class="card"><div class="big-title">Pyramids</div><p class="helper">These are the life areas. Every mission should connect back to one of them.</p></div>
+    <div id="pyramidList" class="grid"></div>
+  </section>
 </div>
 
-<!-- MORNING -->
-<div id="s-morning" class="section active">
-  <div class="card">
-    <div class="card-title">Today's affirmation</div>
-    <div class="aff-box" id="aff-display">I am building something real. My family is provided for. I move with purpose and alignment today.</div>
-    <div class="row"><input type="text" id="aff-input" placeholder="Write your own affirmation..." /><button class="btn btn-sm" onclick="setAffirmation()">Set</button></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Three priorities</div>
-    <div class="row"><input type="text" id="p1" placeholder="Priority 1 — income / career" /></div>
-    <div class="row"><input type="text" id="p2" placeholder="Priority 2 — family / relationship" /></div>
-    <div class="row"><input type="text" id="p3" placeholder="Priority 3 — health / self" /></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Morning energy (1–10)</div>
-    <div class="energy-row" id="morning-energy"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Intention for today</div>
-    <div class="row"><textarea id="intention" rows="2" placeholder="One sentence. What matters most today?"></textarea></div>
-    <div style="display:flex;align-items:center">
-      <button class="btn btn-primary btn-sm" onclick="saveMorning()">Set intentions +10 XP</button>
-      <span class="save-ok" id="morning-saved">✓ Saved</span>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">Weekly streak</div>
-    <div class="streak-row" id="streak-row"></div>
-  </div>
-</div>
+<div class="footer-save"><div class="inner"><button class="btn" onclick="saveAll()">Save</button><button class="btn btn-primary" onclick="renderReviews();showSection('weekly')">Review Inputs</button></div></div>
 
-<!-- EVENING -->
-<div id="s-evening" class="section">
-  <div class="card">
-    <div class="card-title">Evening journal</div>
-    <div style="margin-bottom:.75rem"><label>What happened today?</label><textarea id="journal" rows="6" placeholder="Write freely. Process the day. No filter."></textarea></div>
-    <div style="margin-bottom:.75rem"><label>One win today</label><input type="text" id="win" placeholder="Something you moved forward, however small" /></div>
-    <div style="margin-bottom:.75rem"><label>One thing to do differently tomorrow</label><input type="text" id="better" placeholder="Be specific" /></div>
-    <div class="divider">Day rating (1–10)</div>
-    <div class="energy-row" id="day-rating"></div>
-    <div style="display:flex;align-items:center;margin-top:.75rem">
-      <button class="btn btn-primary btn-sm" onclick="saveEvening()">Close the day +15 XP</button>
-      <span class="save-ok" id="evening-saved">✓ Saved</span>
-    </div>
-  </div>
-</div>
-
-<!-- PYRAMIDS -->
-<div id="s-pyramids" class="section">
-  <div class="metric-grid" style="margin-bottom:1rem">
-    <div class="metric"><div class="metric-label">Total XP</div><div class="metric-value" id="pyr-xp" style="color:var(--accent)">0</div></div>
-    <div class="metric"><div class="metric-label">Tasks done</div><div class="metric-value success" id="pyr-tasks">0</div></div>
-    <div class="metric"><div class="metric-label">Pyramids</div><div class="metric-value">6</div></div>
-  </div>
-  <div class="pyramid-grid" id="pyramid-grid"></div>
-  <div id="pyramid-detail" class="pyramid-detail card"></div>
-</div>
-
-<!-- TIME -->
-<div id="s-time" class="section">
-  <div class="card">
-    <div class="card-title">Time grid — tap start, tap end to create a block</div>
-    <div class="row" style="align-items:center;flex-wrap:wrap;gap:8px">
-      <input type="text" id="tb-task" placeholder="Block name..." style="flex:2;min-width:140px" />
-      <select id="tb-pillar" style="flex:1;min-width:100px">
-        <option value="Career">Career</option>
-        <option value="Finance">Finance</option>
-        <option value="Family">Family</option>
-        <option value="Health">Health</option>
-        <option value="Spirit">Spirit</option>
-        <option value="Creative">Creative</option>
-        <option value="Admin">Admin</option>
-      </select>
-      <button class="btn btn-sm" onclick="clearGridSelection()">Clear</button>
-    </div>
-    <div style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:.5rem" id="grid-instruction">Enter a name &amp; pillar, then tap a start time below.</div>
-  </div>
-  <div class="card" style="padding:.75rem .5rem;overflow-x:auto">
-    <div style="display:flex;min-width:300px">
-      <div style="width:46px;flex-shrink:0;padding-top:1px" id="time-labels"></div>
-      <div style="flex:1" id="time-grid"></div>
-    </div>
-  </div>
-  <div class="card" id="blocks-summary-card" style="display:none">
-    <div class="card-title">Today's blocks</div>
-    <div id="blocks-list"></div>
-    <div class="divider">Time by pillar</div>
-    <div id="week-pillar-summary"></div>
-  </div>
-</div>
-
-<!-- PIPELINE -->
-<div id="s-pipeline" class="section">
-  <div class="metric-grid">
-    <div class="metric"><div class="metric-label">Active leads</div><div class="metric-value" id="active-ct">4</div></div>
-    <div class="metric"><div class="metric-label">Follow-ups due</div><div class="metric-value warning">Thu</div></div>
-    <div class="metric"><div class="metric-label">Runway</div><div class="metric-value danger">4 wks</div></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Income pipeline</div>
-    <div id="pipe-list">
-      <div class="pipeline-item"><div class="p-name">Shift Canada — AJ Tibando</div><div class="p-meta"><span class="badge b-active">Active</span><span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">Email sent</span></div><div class="p-next">Follow up Thu if silent</div></div>
-      <div class="pipeline-item"><div class="p-name">Adam van Koeverden — Sports Ministry</div><div class="p-meta"><span class="badge b-active">Active</span><span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">Text sent</span></div><div class="p-next">Follow up Thu if silent</div></div>
-      <div class="pipeline-item"><div class="p-name">Steve Medcalf — SALT Agency</div><div class="p-meta"><span class="badge b-active">Active</span><span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">Email sent</span></div><div class="p-next">Follow up Wed if silent</div></div>
-      <div class="pipeline-item"><div class="p-name">Ted Scaldwell — Ontario Ministry of Sport</div><div class="p-meta"><span class="badge b-pending">Pending</span></div><div class="p-next">Await response</div></div>
-      <div class="pipeline-item"><div class="p-name">York University — Assoc. Director</div><div class="p-meta"><span class="badge b-cold">Applied</span></div><div class="p-next">Find a human contact this week</div></div>
-      <div class="pipeline-item"><div class="p-name">RKM Insurance — Australia</div><div class="p-meta"><span class="badge b-cold">Untapped</span></div><div class="p-next">Have the conversation with Mel</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">Add opportunity</div>
-    <div class="row"><input type="text" id="nl-name" placeholder="Organization / contact" /></div>
-    <div class="row">
-      <select id="nl-status"><option value="active">Active</option><option value="pending">Pending</option><option value="cold">Cold</option></select>
-      <input type="text" id="nl-next" placeholder="Next action" />
-    </div>
-    <button class="btn btn-primary btn-sm" onclick="addLead()">Add to pipeline</button>
-  </div>
-</div>
-
-<!-- FINANCE -->
-<div id="s-finance" class="section">
-  <div class="metric-grid">
-    <div class="metric"><div class="metric-label">Weekly burn</div><div class="metric-value danger">$1,000</div></div>
-    <div class="metric"><div class="metric-label">Runway</div><div class="metric-value danger" id="rw-num">4 wks</div></div>
-    <div class="metric"><div class="metric-label">Annual target</div><div class="metric-value" style="color:var(--accent)">$200K+</div></div>
-    <div class="metric"><div class="metric-label">Wkly needed</div><div class="metric-value">$3,846</div></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Runway tracker</div>
-    <div class="runway-bar"><div class="runway-fill" id="rw-fill" style="width:33%;background:var(--danger)"></div></div>
-    <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);font-family:'DM Mono',monospace"><span>Critical</span><span>Stable</span><span>12 wks</span></div>
-    <div style="margin-top:.75rem;display:flex;gap:8px;align-items:center">
-      <input type="number" id="rw-input" placeholder="Weeks remaining" style="max-width:130px" />
-      <button class="btn btn-sm" onclick="updateRunway()">Update</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">Weekly money checklist</div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">PocketSmith 5-min daily check</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Weekly money meeting with Mel</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Track 1 investment metric</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Investigate and consolidate Australian holdings</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Twin prep budget built with Mel</span></div>
-  </div>
-</div>
-
-<!-- FAMILY -->
-<div id="s-family" class="section">
-  <div class="metric-grid">
-    <div class="metric"><div class="metric-label">Weeks to twins</div><div class="metric-value warning" id="wk-twins">17</div></div>
-    <div class="metric"><div class="metric-label">Build window</div><div class="metric-value warning">Now</div></div>
-    <div class="metric"><div class="metric-label">Reign's age</div><div class="metric-value">4</div></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Twin prep — practical</div>
-    <div id="twin-practical">
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Build revised family budget for 3 kids</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Double stroller</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Car seats ×2</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Bassinets / cribs ×2</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Twin feeding pillow</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Monitor</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Reorganize house for twin efficiency</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Build support network — committed practical help</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Sleep shift schedule agreed with Mel</span></div>
-      <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Reign prep conversations</span></div>
-    </div>
-    <div style="margin-top:.75rem;display:flex;gap:8px">
-      <input type="text" id="ft-input" placeholder="Add family task..." />
-      <button class="btn btn-sm" onclick="addFamilyTask()">Add</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">Protecting the marriage</div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Weekly 20-min check-in ritual agreed and scheduled</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">One date before twins arrive</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Full financial picture shared — both informed</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">First 3 months division of labour agreed</span></div>
-    <div class="checklist-item"><input type="checkbox" onchange="chk(this)"><span class="cl-label">Daily 10-min emotional check-in habit started</span></div>
-  </div>
-</div>
-
-<!-- PROJECTS -->
-<div id="s-projects" class="section">
-  <div class="card">
-    <div class="card-title">New project</div>
-    <div class="row">
-      <input type="text" id="proj-name" placeholder="Project name (e.g. Nursery Setup)" style="flex:2" />
-      <select id="proj-cat" style="flex:1">
-        <option value="Home">🏠 Home</option>
-        <option value="Twins">👶 Twins</option>
-        <option value="Career">🎯 Career</option>
-        <option value="Finance">💰 Finance</option>
-        <option value="Health">⚡ Health</option>
-        <option value="Personal">✨ Personal</option>
-      </select>
-    </div>
-    <div class="row">
-      <div style="flex:1"><label>Due date</label><input type="date" id="proj-due" /></div>
-      <div style="flex:1"><label>Assigned to</label>
-        <select id="proj-owner">
-          <option value="Both">Both</option>
-          <option value="Hagan">Hagan</option>
-          <option value="Mel">Mel</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn btn-primary btn-sm" onclick="createProject()">Create project</button>
-  </div>
-  <div id="projects-list"></div>
-</div>
-
-<!-- CALENDAR -->
-<div id="s-calendar" class="section">
-  <div class="card">
-    <div class="card-title">Connect Google Calendar</div>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:.875rem;line-height:1.6">Google Calendar → Settings → Integrations → copy your Secret iCal address and paste below. Requires hosting to work — see Netlify setup.</p>
-    <div class="row">
-      <input type="text" id="gcal-url" placeholder="Paste your Google Calendar iCal URL..." />
-      <button class="btn btn-sm btn-primary" onclick="loadCalendar()">Load</button>
-    </div>
-    <p style="font-size:11px;color:var(--text3);margin-top:.4rem;font-family:'DM Mono',monospace">URL stays in your browser only.</p>
-  </div>
-  <div class="card">
-    <div class="card-title">Add event or milestone</div>
-    <div class="row">
-      <input type="text" id="ev-time" placeholder="Time or date" style="max-width:120px" />
-      <input type="text" id="ev-title" placeholder="Event or milestone title" />
-    </div>
-    <div class="row">
-      <select id="ev-cat">
-        <option value="Career">Career</option><option value="Family">Family</option>
-        <option value="Home">Home</option><option value="Twins">Twins</option>
-        <option value="Health">Health</option><option value="Finance">Finance</option>
-        <option value="Personal">Personal</option>
-      </select>
-      <select id="ev-type">
-        <option value="event">Event</option>
-        <option value="milestone">Milestone</option>
-        <option value="deadline">Deadline</option>
-      </select>
-    </div>
-    <button class="btn btn-primary btn-sm" onclick="addEvent()">Add to calendar</button>
-  </div>
-  <div class="card">
-    <div class="card-title">Upcoming — <span id="cal-count">0</span> items</div>
-    <div id="cal-events"><p style="font-size:12px;color:var(--text3);font-family:'DM Mono',monospace">Nothing scheduled yet.</p></div>
-  </div>
-</div>
-
-<!-- GRIEF/RECOVERY -->
-<div id="s-grief" class="section">
-  <div class="card">
-    <div class="card-title">Recovery check-in</div>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:.875rem;line-height:1.6">Private space. No performance required. Show up or don't — but when you do, be honest.</p>
-    <div class="divider">How are you carrying it today? 1 = heavy · 10 = at peace</div>
-    <div class="energy-row" id="grief-scale"></div>
-  </div>
-  <div class="card">
-    <div class="card-title">Today's reflection prompt</div>
-    <div class="grief-prompt" id="grief-prompt"></div>
-    <div style="display:flex;gap:8px;margin-bottom:.75rem">
-      <button class="btn btn-sm" onclick="nextPrompt()">Next prompt</button>
-    </div>
-    <label>Your reflection</label>
-    <textarea id="grief-journal" rows="5" placeholder="Write whatever comes. There's no wrong answer."></textarea>
-    <div style="display:flex;align-items:center;margin-top:.75rem">
-      <button class="btn btn-primary btn-sm" onclick="saveGrief()">Save +10 XP</button>
-      <span class="save-ok" id="grief-saved">✓ Saved</span>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title">All prompts — tap any to use</div>
-    <div style="display:flex;flex-direction:column;gap:.5rem" id="prompt-list"></div>
-  </div>
-</div>
-
-</div>
 <script>
-const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const now=new Date();
-document.getElementById('hdr-date').textContent=DAYS[now.getDay()]+', '+MONTHS[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear();
-
-let totalXP=0;
-function addXP(n){totalXP+=n;document.getElementById('total-xp').textContent=totalXP;document.getElementById('pyr-xp').textContent=totalXP;}
-function setUser(n,btn){document.querySelectorAll('.u-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('s-'+id).classList.add('active');btn.classList.add('active');}
-function saveOK(id){const el=document.getElementById(id);el.style.display='inline';setTimeout(()=>el.style.display='none',2500);}
-function chk(cb){cb.nextElementSibling.classList.toggle('done',cb.checked);}
-function buildEnergy(id){const el=document.getElementById(id);for(let i=1;i<=10;i++){const b=document.createElement('button');b.className='e-btn';b.textContent=i;b.onclick=function(){el.querySelectorAll('.e-btn').forEach(x=>x.classList.remove('sel'));this.classList.add('sel');};el.appendChild(b);}}
-buildEnergy('morning-energy');buildEnergy('day-rating');
-(function(){const el=document.getElementById('grief-scale');for(let i=1;i<=10;i++){const b=document.createElement('button');b.className='grief-btn';b.onclick=function(){el.querySelectorAll('.grief-btn').forEach(x=>x.classList.remove('sel'));this.classList.add('sel');};b.textContent=i;el.appendChild(b);}})();
-
-const GRIEF_PROMPTS=[
-  "Think of one specific memory with your dad that made you proud of him. Sit with it before you write.",
-  "What did your father teach you that you want to pass on to Reign and the twins?",
-  "Your cousin died by suicide. You don't have to understand it. Is there something unsaid you'd want him to know?",
-  "What does grief feel like in your body today — not emotionally, but physically? Where do you carry it?",
-  "What's one thing your dad would say to you right now if he could see what you're building?",
-  "Being let go from Canada Skateboard was a loss too — identity, purpose, the reason you moved back. Are those losses connected to the others?",
-  "What does 'moving forward' mean to you when it comes to grief? Not moving on — forward.",
-  "Who in your life knows the full weight of what you've carried these past few years? If no one does, why not?",
-  "What would grieving well look like for you — not perfectly, just well?",
-  "Did you get the time with your dad that you needed before he passed?",
-  "What are you most afraid of forgetting about your dad or your cousin over time?",
-  "How has losing people shaped how you think about being a father to Reign and the twins?",
-  "What would you want your kids to know about the grandfather and the cousin they didn't get enough time with?",
-  "Is there anything you're still angry about? You're allowed to be.",
-];
-let promptIdx=Math.floor(Math.random()*GRIEF_PROMPTS.length);
-document.getElementById('grief-prompt').textContent=GRIEF_PROMPTS[promptIdx];
-function nextPrompt(){promptIdx=(promptIdx+1)%GRIEF_PROMPTS.length;document.getElementById('grief-prompt').textContent=GRIEF_PROMPTS[promptIdx];}
-const pList=document.getElementById('prompt-list');
-GRIEF_PROMPTS.forEach((p,i)=>{const d=document.createElement('div');d.style.cssText='font-size:12px;color:var(--text2);line-height:1.6;padding:.4rem .75rem;border-left:2px solid var(--border2);cursor:pointer;margin-bottom:2px;';d.textContent=p;d.onclick=()=>{document.getElementById('grief-prompt').textContent=p;};pList.appendChild(d);});
-function saveGrief(){saveOK('grief-saved');addXP(10);}
-function setAffirmation(){const v=document.getElementById('aff-input').value.trim();if(v)document.getElementById('aff-display').textContent=v;document.getElementById('aff-input').value='';}
-function saveMorning(){saveOK('morning-saved');addXP(10);updateStreak();}
-function saveEvening(){saveOK('evening-saved');addXP(15);}
-
-const WEEK_LABELS=['M','T','W','T','F','S','S'];
-const todayIdx=now.getDay()===0?6:now.getDay()-1;
-function updateStreak(){const days=document.querySelectorAll('.streak-day');if(days[todayIdx])days[todayIdx].classList.add('done');}
-(function(){const row=document.getElementById('streak-row');WEEK_LABELS.forEach((d,i)=>{const el=document.createElement('div');el.className='streak-day'+(i===todayIdx?' today':'');el.textContent=d;row.appendChild(el);});})();
-
-const PYRAMIDS=[
-  {id:'finance',icon:'💰',title:'Finance & Wealth',color:'#378add',levels:[
-    {name:'Base — daily actions',xp:5,tasks:[{text:'Daily 5-min finance check (PocketSmith)',subs:['Check bank balance','Check credit card','Check investments']},{text:'Weekly money meeting with Mel',subs:['Review weekly spend','Discuss upcoming expenses']},{text:'Track 1 investment metric weekly',subs:[]},{text:'Side hustle: find alternate income',subs:['Mindstorm 20 income ideas','Research top 3','Test one this month']},{text:'Seek financial advice',subs:['Identify 2 advisors','Book first meeting']}]},
-    {name:'Level 2 — systems',xp:10,tasks:[{text:'Investigate & consolidate all holdings',subs:['Map Canadian accounts','Map Australian accounts','Contact Desjardins']},{text:'Find 2 income streams',subs:[]},{text:'Purchase ETH cryptocurrency',subs:['Research purchase method']},{text:'Purchase dividend stocks via TFSA',subs:['Email accountant','Contact CRA re: TFSA room']}]},
-    {name:'Level 3 — growth',xp:20,tasks:[{text:'Continuous financial learning',subs:['Sign up for one course']},{text:'Property portfolio growth',subs:[]},{text:'Investment portfolio growth',subs:[]}]},
-    {name:'Peak — financial freedom',xp:50,tasks:[{text:'Financial security and abundance',subs:[]},{text:'Thriving portfolios and real estate',subs:[]}]},
-  ]},
-  {id:'career',icon:'🎯',title:'Career & Purpose',color:'#1d9e75',levels:[
-    {name:'Base — daily actions',xp:5,tasks:[{text:'1 focused daily job search block',subs:['30 min LinkedIn browse','Save 2 roles','Send 1 direct outreach']},{text:'2 daily networking touches',subs:['Morning touch','Afternoon touch']},{text:'Document 1 leadership or speaking idea',subs:[]},{text:'Interview prep — STAR stories',subs:['Canada Skateboard story','Olympic cycle story','OVO partnership story','Funding win story']},{text:'1 networking coffee or Zoom weekly',subs:[]}]},
-    {name:'Level 2 — skills',xp:10,tasks:[{text:'Read 1 business/leadership book per month',subs:[]},{text:'Learn AI/LLM tools',subs:['Complete 1 free AI course']},{text:'Free MBA-prep development courses',subs:[]},{text:'Weekly public speaking practice',subs:[]}]},
-    {name:'Level 3 — reach',xp:20,tasks:[{text:'Build global network of advisors',subs:[]},{text:'Document a 90-day executive playbook',subs:['Draft onboarding framework','Draft 30-60-90 milestones']}]},
-    {name:'Peak — purpose',xp:50,tasks:[{text:'High salary executive role secured',subs:[]},{text:'Family, flexibility, and travel built in',subs:[]}]},
-  ]},
-  {id:'spirit',icon:'🔥',title:'Spirituality & Growth',color:'#ba7517',levels:[
-    {name:'Base — daily practice',xp:5,tasks:[{text:'Daily presence habit',subs:['No phone first 20 mins','5 deep breaths before meetings']},{text:'Daily meditation (15–20 min)',subs:['Find guided meditation','Build to 20 min by month 2']},{text:'Daily reflection (evening)',subs:[]},{text:'Weekly gratitude with family',subs:['Dinner time ritual']},{text:'Phone for productivity only',subs:['Delete 2 time-wasting apps']}]},
-    {name:'Level 2 — deepen',xp:10,tasks:[{text:'1 spirituality course per month',subs:[]},{text:'Build consistency streak',subs:[]},{text:'Explore advanced flow practices',subs:[]},{text:'Get really good at yoga',subs:['Book first class']}]},
-    {name:'Level 3 — mastery',xp:20,tasks:[{text:'Attend weekend spirituality retreat',subs:[]},{text:'Grounded, resilient, creative — consistent',subs:[]}]},
-    {name:'Peak — flow state',xp:50,tasks:[{text:'Spiritually connected and self-aware',subs:[]},{text:'Universal connection and alignment',subs:[]}]},
-  ]},
-  {id:'family',icon:'❤️',title:'Family & Relationships',color:'#d85a30',levels:[
-    {name:'Base — daily actions',xp:5,tasks:[{text:'Daily 10-min emotional check-in with Mel',subs:['What do you need from me today?','What do I need from you?']},{text:'1 check-in text or call per day',subs:['Marc Tencate','Uncle Robert','Lauren']},{text:'Daily appreciation with Mel and Reign',subs:['Dinner time gratitude']},{text:'Shared laugh or joy moment with Mel',subs:[]},{text:'Daily act of service',subs:['Honey to-do list item']}]},
-    {name:'Level 2 — connection',xp:10,tasks:[{text:'Monthly friend catch-up',subs:[]},{text:'Weekly extended family connection',subs:['Uncle Robert and Auntie Linda']},{text:'Weekly planning session with Mel',subs:[]}]},
-    {name:'Level 3 — leadership',xp:20,tasks:[{text:'Strong active ties with extended family',subs:[]},{text:'Close friendships nurtured regularly',subs:[]},{text:'Be the leader of your family',subs:[]}]},
-    {name:'Peak — legacy',xp:50,tasks:[{text:'Marriage and family grounded in love and gratitude',subs:[]}]},
-  ]},
-  {id:'creative',icon:'🎨',title:'Creativity & Inspiration',color:'#7f77dd',levels:[
-    {name:'Base — daily practice',xp:5,tasks:[{text:'Read 15 min daily',subs:['Pick book before bed']},{text:'Write 1 creative idea',subs:['Mindstorm: 20 ways to earn $100K in 12 months']},{text:'Listen to inspiring music or podcast',subs:['Diary of a CEO']},{text:'Notice beauty once a day',subs:[]},{text:'Engage one of five senses deliberately',subs:[]}]},
-    {name:'Level 2 — explore',xp:10,tasks:[{text:'1 weekly cultural experience',subs:[]},{text:'1 monthly inspiration day',subs:['New neighbourhood','Museum or gallery']},{text:'1 painting per month',subs:[]},{text:'Plan mini breaks with Mel and Reign',subs:[]}]},
-    {name:'Level 3 — rhythm',xp:20,tasks:[{text:'Annual trip to Europe',subs:[]},{text:'Annual trip to South Pacific',subs:[]},{text:'Creative archive of ideas and experiences',subs:[]}]},
-    {name:'Peak — discovery',xp:50,tasks:[{text:'Life enriched with food, culture, art, exploration',subs:[]}]},
-  ]},
-  {id:'health',icon:'⚡',title:'Health & Energy',color:'#0f8a6e',levels:[
-    {name:'Base — daily habits',xp:5,tasks:[{text:'Daily supplements',subs:['Morning stack laid out night before']},{text:'Sleep 7–8 hours every night',subs:['No screens 30 min before bed','Consistent 6:30am wake']},{text:'Practise alternative recovery',subs:['Cold exposure','Breathwork','Stretching']},{text:'5× 6am health club sessions per week',subs:[]},{text:'Lots of good healthy food',subs:['Meal prep Sunday']}]},
-    {name:'Level 2 — training',xp:10,tasks:[{text:'Yoga 1× per week minimum',subs:[]},{text:'Weights 3× per week minimum',subs:[]},{text:'Cardio 1× per week minimum',subs:[]},{text:'Recovery session 1× per week',subs:[]}]},
-    {name:'Level 3 — vitality',xp:20,tasks:[{text:'Strong inside and out — sustained 6 months',subs:[]},{text:'Effervescent energy — people notice it',subs:[]}]},
-    {name:'Peak — grounded strength',xp:50,tasks:[{text:'Clear mind, consistent high performance',subs:[]},{text:'Consistent energy supply for family and work',subs:[]}]},
-  ]},
-];
-
-const pScores={};
-PYRAMIDS.forEach(p=>{let total=0;p.levels.forEach(l=>l.tasks.forEach(t=>{total++;total+=t.subs.length;}));pScores[p.id]={total,checked:0};});
-
-function renderPyramids(){
-  const grid=document.getElementById('pyramid-grid');grid.innerHTML='';
-  let totalDone=0;
-  PYRAMIDS.forEach(p=>{
-    const s=pScores[p.id];totalDone+=s.checked;
-    const pct=s.total?Math.round((s.checked/s.total)*100):0;
-    const d=document.createElement('div');d.className='pyramid-card';
-    d.innerHTML=`<div class="p-icon">${p.icon}</div><div class="p-card-title">${p.title}</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${p.color}"></div></div><div style="display:flex;justify-content:space-between;margin-top:3px"><span class="p-score">${s.checked}/${s.total} · ${pct}%</span><span style="font-size:11px;color:${p.color};font-family:'DM Mono',monospace">${pct*2}xp</span></div>`;
-    d.onclick=()=>showPyramidDetail(p);grid.appendChild(d);
-  });
-  document.getElementById('pyr-tasks').textContent=totalDone;
-}
-
-function showPyramidDetail(p){
-  const det=document.getElementById('pyramid-detail');det.classList.add('show');
-  let html=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">${p.icon}</span><span style="font-size:16px;font-weight:500;color:${p.color};font-family:'Bebas Neue',sans-serif;letter-spacing:.08em">${p.title.toUpperCase()}</span></div><button class="btn btn-sm" onclick="document.getElementById('pyramid-detail').classList.remove('show');document.getElementById('pyramid-detail').innerHTML=''">Close</button></div>`;
-  [...p.levels].map((l,i)=>({...l,origIdx:i})).reverse().forEach(l=>{
-    const ln=l.origIdx+1;
-    html+=`<div class="level-block"><div class="level-header" onclick="toggleLevel('lvl-${p.id}-${ln}')"><div class="level-header-left"><span class="level-num-badge" style="background:${p.color}22;color:${p.color}">L${ln}</span><span class="level-name">${l.name}</span></div><span style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace">+${l.xp}xp</span></div><div class="level-body${ln===1?' open':''}" id="lvl-${p.id}-${ln}">`;
-    l.tasks.forEach((t,ti)=>{
-      const tid=`t-${p.id}-${ln}-${ti}`;
-      html+=`<div class="task-item"><input type="checkbox" id="${tid}" onchange="toggleTask('${p.id}','${tid}',${l.xp},this)"><div style="flex:1"><span class="task-label" id="lbl-${tid}">${t.text}</span>`;
-      if(t.subs.length||true){
-        html+=`<div class="subtask-list" id="subs-${tid}">`;
-        t.subs.forEach((s,si)=>{const sid=`s-${tid}-${si}`;html+=`<div class="subtask-item"><input type="checkbox" id="${sid}" onchange="toggleSubtask('${p.id}','${sid}',this)"><span class="subtask-label" id="slbl-${sid}">${s}</span></div>`;});
-        html+=`<div class="add-subtask-row"><input type="text" id="newsub-${tid}" placeholder="Add sub-task..." /><button class="btn btn-sm" onclick="addSubtask('${p.id}','${tid}')">+</button></div></div>`;
-      }
-      html+=`</div></div>`;
-    });
-    html+=`<div class="add-task-row"><input type="text" id="newtask-${p.id}-${ln}" placeholder="Add task to this level..." style="flex:1" /><button class="btn btn-sm" onclick="addTask('${p.id}',${ln})">Add task</button></div></div></div>`;
-  });
-  det.innerHTML=html;det.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-function toggleLevel(id){const el=document.getElementById(id);if(el)el.classList.toggle('open');}
-function toggleTask(pid,tid,xp,cb){const lbl=document.getElementById('lbl-'+tid);if(lbl)lbl.classList.toggle('done',cb.checked);pScores[pid].checked+=cb.checked?1:-1;addXP(cb.checked?xp:-xp);renderPyramids();}
-function toggleSubtask(pid,sid,cb){const lbl=document.getElementById('slbl-'+sid);if(lbl)lbl.classList.toggle('done',cb.checked);pScores[pid].checked+=cb.checked?1:-1;addXP(cb.checked?3:-3);renderPyramids();}
-function addSubtask(pid,tid){const input=document.getElementById('newsub-'+tid);const val=input.value.trim();if(!val)return;const subs=document.getElementById('subs-'+tid);const addRow=subs.querySelector('.add-subtask-row');const sid=`s-${tid}-${Date.now()}`;const d=document.createElement('div');d.className='subtask-item';d.innerHTML=`<input type="checkbox" id="${sid}" onchange="toggleSubtask('${pid}','${sid}',this)"><span class="subtask-label" id="slbl-${sid}">${val}</span>`;subs.insertBefore(d,addRow);pScores[pid].total++;input.value='';renderPyramids();}
-function addTask(pid,ln){const input=document.getElementById(`newtask-${pid}-${ln}`);const val=input.value.trim();if(!val)return;const body=document.getElementById(`lvl-${pid}-${ln}`);const addRow=body.querySelector('.add-task-row');const tid=`t-${pid}-${ln}-${Date.now()}`;const d=document.createElement('div');d.className='task-item';d.innerHTML=`<input type="checkbox" id="${tid}" onchange="toggleTask('${pid}','${tid}',5,this)"><div style="flex:1"><span class="task-label" id="lbl-${tid}">${val}</span><div class="subtask-list" id="subs-${tid}"><div class="add-subtask-row"><input type="text" id="newsub-${tid}" placeholder="Add sub-task..." /><button class="btn btn-sm" onclick="addSubtask('${pid}','${tid}')">+</button></div></div></div>`;body.insertBefore(d,addRow);pScores[pid].total++;input.value='';renderPyramids();}
-renderPyramids();
-
-const PILLAR_COLORS={Career:'#1d9e75',Finance:'#378add',Family:'#d85a30',Health:'#0f8a6e',Spirit:'#ba7517',Creative:'#7f77dd',Admin:'#5a5754'};
-
-// TIME GRID
-const GRID_START = 6; // 6am
-const GRID_END = 22;  // 10pm
-const SLOTS_PER_HOUR = 4; // 15min slots
-const TOTAL_SLOTS = (GRID_END - GRID_START) * SLOTS_PER_HOUR;
-const SLOT_HEIGHT = 16; // px per slot
-
-let gridBlocks = [];
-let selStart = null;
-let hoveredSlot = null;
-
-function slotToTime(slot) {
-  const totalMins = GRID_START * 60 + slot * 15;
-  const h = Math.floor(totalMins / 60);
-  const m = totalMins % 60;
-  const ampm = h >= 12 ? 'pm' : 'am';
-  const h12 = h > 12 ? h - 12 : (h === 0 ? 12 : h);
-  return h12 + (m > 0 ? ':' + String(m).padStart(2,'0') : '') + ampm;
-}
-
-function buildTimeGrid() {
-  const labelsEl = document.getElementById('time-labels');
-  const gridEl = document.getElementById('time-grid');
-  if (!labelsEl || !gridEl) return;
-
-  labelsEl.innerHTML = '';
-  gridEl.innerHTML = '';
-  gridEl.style.position = 'relative';
-
-  for (let slot = 0; slot < TOTAL_SLOTS; slot++) {
-    const isHour = slot % SLOTS_PER_HOUR === 0;
-    const isHalfHour = slot % 2 === 0;
-
-    // Label
-    if (isHour) {
-      const lbl = document.createElement('div');
-      lbl.style.cssText = `height:${SLOT_HEIGHT * SLOTS_PER_HOUR}px;display:flex;align-items:flex-start;font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;padding-right:4px;justify-content:flex-end;`;
-      lbl.textContent = slotToTime(slot);
-      labelsEl.appendChild(lbl);
-    }
-
-    // Slot row
-    const row = document.createElement('div');
-    row.dataset.slot = slot;
-    row.style.cssText = `height:${SLOT_HEIGHT}px;border-bottom:1px solid ${isHour ? 'var(--border2)' : isHalfHour ? 'rgba(90,87,84,0.3)' : 'rgba(42,42,42,0.5)'};cursor:pointer;position:relative;transition:background .1s;`;
-    row.addEventListener('mouseenter', () => onSlotHover(slot));
-    row.addEventListener('click', () => onSlotClick(slot));
-    gridEl.appendChild(row);
-  }
-}
-
-function onSlotHover(slot) {
-  hoveredSlot = slot;
-  if (selStart !== null) {
-    highlightPreview(selStart, slot);
-  }
-}
-
-function highlightPreview(start, end) {
-  const gridEl = document.getElementById('time-grid');
-  if (!gridEl) return;
-  const rows = gridEl.querySelectorAll('[data-slot]');
-  const lo = Math.min(start, end);
-  const hi = Math.max(start, end);
-  rows.forEach(r => {
-    const s = parseInt(r.dataset.slot);
-    if (s >= lo && s <= hi) {
-      r.style.background = 'rgba(200,169,110,0.2)';
-    } else {
-      r.style.background = '';
-    }
-  });
-}
-
-function onSlotClick(slot) {
-  if (selStart === null) {
-    // First click = start
-    selStart = slot;
-    document.getElementById('grid-instruction').textContent = 'Start: ' + slotToTime(slot) + ' — now tap an end time.';
-    highlightPreview(slot, slot);
-  } else {
-    // Second click = end — create block
-    const taskName = document.getElementById('tb-task').value.trim();
-    const pillar = document.getElementById('tb-pillar').value;
-    if (!taskName) {
-      document.getElementById('grid-instruction').textContent = 'Enter a block name first, then tap start and end.';
-      selStart = null;
-      clearGridHighlight();
-      return;
-    }
-    const lo = Math.min(selStart, slot);
-    const hi = Math.max(selStart, slot);
-    const startTime = slotToTime(lo);
-    const endTime = slotToTime(hi + 1);
-    const mins = (hi - lo + 1) * 15;
-    gridBlocks.push({ task: taskName, pillar, startSlot: lo, endSlot: hi, startTime, endTime, mins, rating: 0 });
-    renderGridBlocks();
-    document.getElementById('grid-instruction').textContent = 'Block added. Tap a new start time to add another.';
-    document.getElementById('tb-task').value = '';
-    selStart = null;
-    clearGridHighlight();
-    updateBlocksSummary();
-  }
-}
-
-function clearGridHighlight() {
-  const gridEl = document.getElementById('time-grid');
-  if (!gridEl) return;
-  gridEl.querySelectorAll('[data-slot]').forEach(r => r.style.background = '');
-}
-
-function clearGridSelection() {
-  selStart = null;
-  clearGridHighlight();
-  document.getElementById('grid-instruction').textContent = 'Enter a name & pillar, then tap a start time below.';
-}
-
-function renderGridBlocks() {
-  const gridEl = document.getElementById('time-grid');
-  if (!gridEl) return;
-  // Remove existing block overlays
-  gridEl.querySelectorAll('.grid-block-overlay').forEach(el => el.remove());
-
-  gridBlocks.forEach((b, i) => {
-    const col = PILLAR_COLORS[b.pillar] || '#5a5754';
-    const top = b.startSlot * SLOT_HEIGHT;
-    const height = (b.endSlot - b.startSlot + 1) * SLOT_HEIGHT;
-    const overlay = document.createElement('div');
-    overlay.className = 'grid-block-overlay';
-    overlay.style.cssText = `position:absolute;top:${top}px;left:2px;right:2px;height:${height}px;background:${col}33;border:1px solid ${col};border-radius:4px;padding:2px 6px;overflow:hidden;z-index:2;cursor:default;`;
-    overlay.innerHTML = `<div style="font-size:10px;font-weight:500;color:${col};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.task}</div>${height > 20 ? `<div style="font-size:9px;color:${col}88;font-family:'DM Mono',monospace">${b.startTime}–${b.endTime}</div>` : ''}`;
-    const delBtn = document.createElement('div');
-    delBtn.style.cssText = `position:absolute;top:2px;right:4px;font-size:10px;color:${col};cursor:pointer;opacity:.7;`;
-    delBtn.textContent = '×';
-    delBtn.onclick = () => { gridBlocks.splice(i, 1); renderGridBlocks(); updateBlocksSummary(); };
-    overlay.appendChild(delBtn);
-    gridEl.appendChild(overlay);
-  });
-}
-
-function updateBlocksSummary() {
-  const card = document.getElementById('blocks-summary-card');
-  const list = document.getElementById('blocks-list');
-  const pillarSummary = document.getElementById('week-pillar-summary');
-  if (!gridBlocks.length) { if(card) card.style.display = 'none'; return; }
-  if(card) card.style.display = 'block';
-
-  list.innerHTML = '';
-  gridBlocks.forEach((b, i) => {
-    const col = PILLAR_COLORS[b.pillar] || '#5a5754';
-    const d = document.createElement('div');
-    d.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);';
-    d.innerHTML = `<div><span style="font-size:13px;font-weight:500;color:var(--text)">${b.task}</span><span class="tb-pillar-tag" style="background:${col}22;color:${col};margin-left:8px">${b.pillar}</span></div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">${b.startTime}–${b.endTime} · ${b.mins}m</span><div style="display:flex;gap:3px" id="brate-${i}"></div></div>`;
-    list.appendChild(d);
-    const rrow = document.getElementById('brate-'+i);
-    for(let r=1;r<=5;r++){const rb=document.createElement('button');rb.className='r-btn';rb.textContent=r;rb.onclick=(function(bi,rv){return function(){document.querySelectorAll('#brate-'+bi+' .r-btn').forEach(x=>x.classList.remove('sel'));this.classList.add('sel');gridBlocks[bi].rating=rv;};})(i,r);rrow.appendChild(rb);}
-  });
-
-  // Pillar summary
-  const summary = {};
-  gridBlocks.forEach(b => {
-    if (!summary[b.pillar]) summary[b.pillar] = { mins: 0, count: 0 };
-    summary[b.pillar].mins += b.mins;
-    summary[b.pillar].count++;
-  });
-  const maxMins = Math.max(...Object.values(summary).map(v => v.mins)) || 1;
-  pillarSummary.innerHTML = '';
-  Object.entries(summary).forEach(([p, v]) => {
-    const col = PILLAR_COLORS[p] || '#5a5754';
-    const pct = Math.round((v.mins / maxMins) * 100);
-    const row = document.createElement('div');
-    row.className = 'week-pillar-row';
-    row.innerHTML = `<span style="font-size:12px;font-weight:500;color:${col};min-width:70px">${p}</span><div style="flex:1;margin:0 10px"><div class="progress-bar" style="margin:0"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div></div><span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">${v.mins}m</span>`;
-    pillarSummary.appendChild(row);
-  });
-}
-
-// Build grid on load
-buildTimeGrid();
-
-function addLead(){const name=document.getElementById('nl-name').value.trim();const status=document.getElementById('nl-status').value;const next=document.getElementById('nl-next').value.trim();if(!name)return;const list=document.getElementById('pipe-list');const bc=status==='active'?'b-active':status==='pending'?'b-pending':'b-cold';const d=document.createElement('div');d.className='pipeline-item';d.innerHTML=`<div class="p-name">${name}</div><div class="p-meta"><span class="badge ${bc}">${status.charAt(0).toUpperCase()+status.slice(1)}</span></div>${next?`<div class="p-next">${next}</div>`:''}`;list.appendChild(d);if(status==='active'){const c=document.getElementById('active-ct');c.textContent=parseInt(c.textContent)+1;}document.getElementById('nl-name').value='';document.getElementById('nl-next').value='';}
-function updateRunway(){const val=parseInt(document.getElementById('rw-input').value)||4;document.getElementById('rw-num').textContent=val+' wks';const pct=Math.min(100,Math.round((val/12)*100));const fill=document.getElementById('rw-fill');fill.style.width=pct+'%';fill.style.background=val<=4?'var(--danger)':val<=8?'var(--warning)':'var(--success)';}
-function addFamilyTask(){const val=document.getElementById('ft-input').value.trim();if(!val)return;const list=document.getElementById('twin-practical');const d=document.createElement('div');d.className='checklist-item';d.innerHTML=`<input type="checkbox" onchange="chk(this)"><span class="cl-label">${val}</span>`;list.appendChild(d);document.getElementById('ft-input').value='';}
-
-const twinDate=new Date(2026,8,15);
-const wks=Math.round((twinDate-now)/(7*24*60*60*1000));
-document.getElementById('wk-twins').textContent=wks>0?wks:'Here!';
-
-// PROJECTS
-const CAT_COLORS={Home:'#c8a96e',Twins:'#d85a30',Career:'#1d9e75',Finance:'#378add',Health:'#0f8a6e',Personal:'#7f77dd'};
-const CAT_ICONS={Home:'🏠',Twins:'👶',Career:'🎯',Finance:'💰',Health:'⚡',Personal:'✨'};
-const projects=[];
-
-function createProject(){
-  const name=document.getElementById('proj-name').value.trim();
-  const cat=document.getElementById('proj-cat').value;
-  const due=document.getElementById('proj-due').value;
-  const owner=document.getElementById('proj-owner').value;
-  if(!name)return;
-  const proj={id:Date.now(),name,cat,due,owner,tasks:[],expanded:true};
-  projects.push(proj);
-  renderProjects();
-  if(due){addEventFromProject(name,cat,due);}
-  document.getElementById('proj-name').value='';document.getElementById('proj-due').value='';
-}
-
-function addEventFromProject(name,cat,due){
-  const d=new Date(due);
-  const dateStr=MONTHS[d.getMonth()]+' '+d.getDate();
-  calEvents.push({time:dateStr,title:'📌 '+name+' due',cat,type:'deadline',color:CAT_COLORS[cat]||'var(--accent)'});
-  renderCalEvents();
-}
-
-function renderProjects(){
-  const list=document.getElementById('projects-list');list.innerHTML='';
-  if(!projects.length){list.innerHTML='<p style="font-size:12px;color:var(--text3);font-family:\'DM Mono\',monospace;padding:.5rem 0">No projects yet. Create one above.</p>';return;}
-  projects.forEach((proj,pi)=>{
-    const col=CAT_COLORS[proj.cat]||'var(--accent)';
-    const total=proj.tasks.reduce((a,t)=>a+1+(t.subs?t.subs.length:0),0)||1;
-    const done=proj.tasks.reduce((a,t)=>a+(t.done?1:0)+(t.subs?t.subs.filter(s=>s.done).length:0),0);
-    const pct=Math.round((done/total)*100);
-    const dueDate=proj.due?new Date(proj.due):null;
-    const isOverdue=dueDate&&dueDate<now&&pct<100;
-    const dueStr=proj.due?new Date(proj.due).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}):'No due date';
-    const d=document.createElement('div');d.className='project-card';
-    let html=`<div class="project-header"><div><div class="project-title">${CAT_ICONS[proj.cat]} ${proj.name}</div><div class="project-meta"><span class="badge" style="background:${col}22;color:${col}">${proj.cat}</span><span class="badge" style="background:var(--bg3);color:var(--text3)">${proj.owner}</span>${isOverdue?'<span class="badge" style="background:rgba(216,90,48,.15);color:var(--danger)">Overdue</span>':''}</div><div class="project-due${isOverdue?' overdue':''}">Due: ${dueStr}</div></div><button class="btn btn-sm btn-danger" onclick="deleteProject(${pi})">Delete</button></div>`;
-    html+=`<div class="progress-bar" style="margin:.5rem 0"><div class="progress-fill" style="width:${pct}%;background:${col}"></div></div>`;
-    html+=`<div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:.75rem">${done}/${total} complete · ${pct}%</div>`;
-    html+=`<div class="project-tasks" id="proj-tasks-${pi}">`;
-    proj.tasks.forEach((t,ti)=>{
-      html+=`<div class="proj-task-item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleProjTask(${pi},${ti},this)"><div style="flex:1"><span class="proj-task-label${t.done?' done':''}" id="ptlbl-${pi}-${ti}">${t.text}</span>`;
-      if(t.subs&&t.subs.length){
-        html+=`<div class="proj-subtask-list">`;
-        t.subs.forEach((s,si)=>{html+=`<div class="proj-subtask-item"><input type="checkbox" ${s.done?'checked':''} onchange="toggleProjSub(${pi},${ti},${si},this)"><span ${s.done?'style="text-decoration:line-through;color:var(--text3)"':''}>${s.text}</span></div>`;});
-        html+=`</div>`;
-      }
-      html+=`<div style="display:flex;gap:6px;margin-top:4px;margin-left:0"><input type="text" id="newsub-proj-${pi}-${ti}" placeholder="Add sub-task..." style="flex:1;font-size:11px;padding:3px 7px" /><button class="btn btn-sm" onclick="addProjSubtask(${pi},${ti})" style="padding:3px 8px;font-size:11px">+</button></div>`;
-      html+=`</div></div>`;
-    });
-    html+=`</div>`;
-    html+=`<div style="display:flex;gap:6px;margin-top:.75rem"><input type="text" id="newtask-proj-${pi}" placeholder="Add task to this project..." style="flex:1" /><button class="btn btn-sm" onclick="addProjTask(${pi})">Add task</button></div>`;
-    d.innerHTML=html;list.appendChild(d);
-  });
-}
-
-function toggleProjTask(pi,ti,cb){projects[pi].tasks[ti].done=cb.checked;const lbl=document.getElementById(`ptlbl-${pi}-${ti}`);if(lbl)lbl.classList.toggle('done',cb.checked);renderProjects();}
-function toggleProjSub(pi,ti,si,cb){projects[pi].tasks[ti].subs[si].done=cb.checked;renderProjects();}
-function addProjTask(pi){const input=document.getElementById(`newtask-proj-${pi}`);const val=input.value.trim();if(!val)return;projects[pi].tasks.push({text:val,done:false,subs:[]});input.value='';renderProjects();}
-function addProjSubtask(pi,ti){const input=document.getElementById(`newsub-proj-${pi}-${ti}`);const val=input.value.trim();if(!val)return;if(!projects[pi].tasks[ti].subs)projects[pi].tasks[ti].subs=[];projects[pi].tasks[ti].subs.push({text:val,done:false});input.value='';renderProjects();}
-function deleteProject(pi){if(confirm('Delete this project?')){projects.splice(pi,1);renderProjects();}}
-
-// CALENDAR
-const calEvents=[];
-function addEvent(){const time=document.getElementById('ev-time').value.trim();const title=document.getElementById('ev-title').value.trim();const cat=document.getElementById('ev-cat').value;const type=document.getElementById('ev-type').value;if(!title)return;calEvents.push({time,title,cat,type,color:CAT_COLORS[cat]||'var(--accent)'});renderCalEvents();document.getElementById('ev-time').value='';document.getElementById('ev-title').value='';}
-function renderCalEvents(){const c=document.getElementById('cal-events');document.getElementById('cal-count').textContent=calEvents.length;if(!calEvents.length){c.innerHTML='<p style="font-size:12px;color:var(--text3);font-family:\'DM Mono\',monospace">Nothing scheduled yet.</p>';return;}c.innerHTML='';const typeIcons={event:'📅',milestone:'🏆',deadline:'⚠️'};calEvents.forEach(ev=>{const d=document.createElement('div');d.className='cal-event';d.innerHTML=`<div class="cal-time">${ev.time||'—'}</div><div class="cal-dot" style="background:${ev.color}"></div><div><div class="cal-title">${typeIcons[ev.type]||'📅'} ${ev.title}</div><div style="display:flex;gap:4px;margin-top:3px"><span class="cal-tag" style="background:${ev.color}22;color:${ev.color}">${ev.cat}</span><span class="cal-tag" style="background:var(--bg3);color:var(--text3)">${ev.type}</span></div></div>`;c.appendChild(d);});}
-function loadCalendar(){document.getElementById('cal-events').innerHTML='<p style="font-size:12px;color:var(--warning);font-family:\'DM Mono\',monospace">⚠ Live Google Calendar sync requires the app to be hosted. Complete the Netlify setup first, then this will work. For now, add events manually above.</p>';}
+const pyramids={Career:{color:'career',why:'Stable income, meaningful leadership, executive momentum.'},Family:{color:'family',why:'Presence with Reign, support for Melanie, strength for the twins.'},Health:{color:'health',why:'Energy, discipline, strength, nervous system stability.'},Finance:{color:'finance',why:'Runway, security, wealth building, calm decisions.'},Spirit:{color:'spirit',why:'Grounding, faith, gratitude, values, perspective.'},Creative:{color:'creative',why:'Ideas, expression, inspiration, problem solving.'},Recovery:{color:'recovery',why:'Sleep, reflection, grief, rest, emotional regulation.'},Drift:{color:'drift',why:'Not bad. Just data showing where attention leaked.'}};
+let state={date:new Date().toISOString().slice(0,10),xp:0,missions:[],logs:[],morning:{},evening:{}};
+const storeKey='fortitudine_os_v2_'+state.date;
+function load(){const raw=localStorage.getItem(storeKey);if(raw){state=JSON.parse(raw);} updateXP();fillFields();renderMissions();renderPlanner();renderTimeRows();renderPyramids();renderReviews();}
+function saveAll(){state.morning={brainDump:val('brainDump'),energy:val('morningEnergy'),top1:val('top1'),top2:val('top2'),top3:val('top3'),control:val('control')};state.evening={win:val('win'),drained:val('drained'),tomorrow:val('tomorrow'),release:val('release'),alignment:val('alignment')};localStorage.setItem(storeKey,JSON.stringify(state));flash('morningSaved');}
+function val(id){return document.getElementById(id)?.value||''}function setVal(id,v){if(document.getElementById(id))document.getElementById(id).value=v||''}
+function fillFields(){setVal('brainDump',state.morning.brainDump);setVal('morningEnergy',state.morning.energy);setVal('top1',state.morning.top1);setVal('top2',state.morning.top2);setVal('top3',state.morning.top3);setVal('control',state.morning.control);setVal('win',state.evening.win);setVal('drained',state.evening.drained);setVal('tomorrow',state.evening.tomorrow);setVal('release',state.evening.release);setVal('alignment',state.evening.alignment)}
+function addXP(n){state.xp=Math.max(0,(state.xp||0)+n);updateXP();saveAll()}function updateXP(){document.getElementById('xp').textContent=state.xp||0;document.getElementById('mXP').textContent=state.xp||0}
+function flash(id){const el=document.getElementById(id);if(!el)return;el.style.display='inline';setTimeout(()=>el.style.display='none',1600)}
+function completeMorning(){saveAll();addXP(20);flash('morningSaved')}function completeEvening(){saveAll();addXP(25);flash('eveningSaved');renderReviews()}
+function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.sec===id))}
+document.getElementById('nav').addEventListener('click',e=>{if(e.target.dataset.sec)showSection(e.target.dataset.sec)});
+function pyramidClass(p){return 'p-'+(pyramids[p]?.color||'drift')}
+function generateDefaultMissions(){const starters=[['Career','90-minute job search deep work',90,['Open job tracker','Choose one role/contact','Do one focused action for 15 minutes','Log next step']],['Family','Be present with Reign',30,['Put phone away','Choose one intentional activity','Give full attention for 15 minutes']],['Health','Protect energy today',30,['Take supplements','Move body or stretch','No phone for one transition block']],['Finance','Runway check',15,['Open PocketSmith or bank','Check cash position','Write one money action']],['Recovery','Close one mental loop',15,['Write the worry','Name the next action','Park it or schedule it']]];starters.forEach(s=>state.missions.push({id:Date.now()+Math.random(),pyramid:s[0],title:s[1],minutes:s[2],quests:s[3].map(q=>({text:q,done:false})),done:false,slot:null}));saveAll();renderMissions();renderPlanner()}
+function addMission(){const title=val('missionTitle').trim();if(!title)return;state.missions.push({id:Date.now(),pyramid:val('missionPyramid'),title,minutes:parseInt(val('missionMinutes'))||15,quests:[{text:'Start for 15 minutes',done:false}],done:false,slot:null});setVal('missionTitle','');saveAll();renderMissions();renderPlanner()}
+function renderMissions(){const list=document.getElementById('missionList');list.innerHTML='';state.missions.forEach(m=>{const div=document.createElement('div');div.className='mission';div.innerHTML=`<div class="mission-head"><div><div class="mission-title">${escapeHtml(m.title)}</div><div class="mission-meta">${m.minutes} min · ${m.quests.filter(q=>q.done).length}/${m.quests.length} quests</div></div><span class="pill ${pyramidClass(m.pyramid)}">${m.pyramid}</span></div><div id="q-${m.id}"></div><div class="mission-actions"><button class="btn btn-small" onclick="planMission(${m.id},'Morning')">Morning</button><button class="btn btn-small" onclick="planMission(${m.id},'Afternoon')">Afternoon</button><button class="btn btn-small" onclick="planMission(${m.id},'Evening')">Evening</button><button class="btn btn-small" onclick="addQuest(${m.id})">Add quest</button><button class="btn btn-small btn-danger" onclick="deleteMission(${m.id})">Delete</button></div>`;list.appendChild(div);const q=document.getElementById('q-'+m.id);m.quests.forEach((quest,i)=>{const row=document.createElement('label');row.className='quest '+(quest.done?'done':'');row.innerHTML=`<input type="checkbox" ${quest.done?'checked':''} onchange="toggleQuest(${m.id},${i},this.checked)"><span>${escapeHtml(quest.text)}</span>`;q.appendChild(row)});});}
+function addQuest(id){const text=prompt('Smallest next action?');if(!text)return;const m=state.missions.find(x=>x.id==id);m.quests.push({text,done:false});saveAll();renderMissions();renderPlanner()}
+function toggleQuest(id,i,checked){const m=state.missions.find(x=>x.id==id);m.quests[i].done=checked;if(checked)addXP(5);saveAll();renderMissions();renderPlanner();renderReviews()}
+function deleteMission(id){state.missions=state.missions.filter(m=>m.id!=id);saveAll();renderMissions();renderPlanner()}
+function planMission(id,slot){const m=state.missions.find(x=>x.id==id);m.slot=slot;saveAll();renderPlanner();showSection('planner')}
+function renderPlanner(){['Morning','Afternoon','Evening'].forEach(slot=>{const el=document.getElementById('slot'+slot);if(!el)return;el.innerHTML=`<h3>${slot}</h3>`;state.missions.filter(m=>m.slot===slot).forEach(m=>{const d=document.createElement('div');d.className='planned';d.innerHTML=`<div class="top"><div><div class="planned-title">${escapeHtml(m.title)}</div><span class="pill ${pyramidClass(m.pyramid)}">${m.pyramid}</span></div><div class="planned-time">${m.minutes}m</div></div><div class="mission-meta">Next: ${(m.quests.find(q=>!q.done)?.text)||'Complete'}</div>`;el.appendChild(d)})})}
+function renderTimeRows(){const el=document.getElementById('timeRows');el.innerHTML='';for(let h=6;h<=22;h++){for(let m=0;m<60;m+=15){const label=formatTime(h,m);const row=document.createElement('div');row.className='time-row';const entries=state.logs.filter(l=>l.time===label);row.innerHTML=`<div class="time-label">${label}</div><div class="time-cell" id="cell-${h}-${m}"><button class="quick-chip" onclick="quickLog('${label}','Career','Deep Work')">Deep Work</button><button class="quick-chip" onclick="quickLog('${label}','Family','Family')">Family</button><button class="quick-chip" onclick="quickLog('${label}','Health','Health')">Health</button><button class="quick-chip" onclick="quickLog('${label}','Admin','Admin')">Admin</button><button class="quick-chip" onclick="quickLog('${label}','Recovery','Recovery')">Recovery</button><button class="quick-chip" onclick="quickLog('${label}','Drift','Scroll / Drift')">Scroll</button><div style="width:100%">${entries.map(e=>`<div class="log-entry"><span class="pill ${pyramidClass(e.pyramid)}">${e.pyramid}</span> ${escapeHtml(e.text)}</div>`).join('')}</div></div>`;el.appendChild(row)}}}
+function quickLog(time,pyramid,text){state.logs=state.logs.filter(l=>!(l.time===time));state.logs.push({time,pyramid,text});saveAll();renderTimeRows();renderReviews()}
+function addCustomLog(){const text=val('customLog').trim();if(!text)return;const now=new Date();const rounded=Math.floor(now.getMinutes()/15)*15;quickLog(formatTime(now.getHours(),rounded),val('logPyramid'),text);setVal('customLog','')}
+function renderPyramids(){const el=document.getElementById('pyramidList');el.innerHTML='';Object.entries(pyramids).filter(([k])=>k!=='Drift').forEach(([name,p])=>{const count=state.missions.filter(m=>m.pyramid===name).length;const done=state.missions.filter(m=>m.pyramid===name&&m.quests.length&&m.quests.every(q=>q.done)).length;const d=document.createElement('div');d.className='metric';d.innerHTML=`<span class="pill p-${p.color}">${name}</span><p class="helper" style="margin-top:10px">${p.why}</p><div class="bar"><div class="fill" style="width:${count?Math.round(done/count*100):0}%;background:var(--${p.color})"></div></div><div class="mission-meta">${done}/${count} missions complete</div>`;el.appendChild(d)})}
+function renderReviews(){saveAll();const done=state.missions.filter(m=>m.quests.length&&m.quests.every(q=>q.done)).length;document.getElementById('mDone').textContent=done;document.getElementById('mLogs').textContent=state.logs.length;document.getElementById('mAlign').textContent=state.evening.alignment||'-';const summary=`<strong>Brain dump:</strong> ${escapeHtml(state.morning.brainDump||'')}<br><strong>Top 3:</strong> ${[state.morning.top1,state.morning.top2,state.morning.top3].filter(Boolean).map(escapeHtml).join(' · ')}<br><strong>Control:</strong> ${escapeHtml(state.morning.control||'')}<br><strong>Win:</strong> ${escapeHtml(state.evening.win||'')}<br><strong>Tomorrow:</strong> ${escapeHtml(state.evening.tomorrow||'')}`;document.getElementById('dailySummary').innerHTML=summary;const counts={};state.logs.forEach(l=>counts[l.pyramid]=(counts[l.pyramid]||0)+15);const bars=document.getElementById('pyramidBars');bars.innerHTML='';const max=Math.max(15,...Object.values(counts));Object.entries(pyramids).forEach(([p,obj])=>{const mins=counts[p]||0;const div=document.createElement('div');div.style.marginBottom='12px';div.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:5px"><span class="pill ${pyramidClass(p)}">${p}</span><span class="mission-meta">${mins} min</span></div><div class="bar"><div class="fill" style="width:${Math.round(mins/max*100)}%;background:var(--${obj.color})"></div></div>`;bars.appendChild(div)});const exportText=`FORTITUDINE DAILY REVIEW - ${state.date}\n\nMORNING\nBrain dump: ${state.morning.brainDump||''}\nEnergy: ${state.morning.energy||''}\nTop 3: ${[state.morning.top1,state.morning.top2,state.morning.top3].filter(Boolean).join(' | ')}\nControl: ${state.morning.control||''}\n\nMISSIONS\n${state.missions.map(m=>`- [${m.quests.every(q=>q.done)?'x':' '}] ${m.pyramid}: ${m.title} (${m.minutes}m)`).join('\n')}\n\n15-MINUTE LOGS\n${state.logs.map(l=>`${l.time} - ${l.pyramid}: ${l.text}`).join('\n')}\n\nEVENING\nWin: ${state.evening.win||''}\nDrained: ${state.evening.drained||''}\nTomorrow: ${state.evening.tomorrow||''}\nRelease: ${state.evening.release||''}\nAlignment: ${state.evening.alignment||''}/10\n\nXP: ${state.xp||0}`;document.getElementById('exportBox').value=exportText;localStorage.setItem(storeKey,JSON.stringify(state));}
+function copyExport(){navigator.clipboard.writeText(document.getElementById('exportBox').value)}
+function formatTime(h,m){const ampm=h>=12?'pm':'am';let hh=h%12;if(hh===0)hh=12;return `${hh}:${String(m).padStart(2,'0')}${ampm}`}
+function escapeHtml(str){return String(str).replace(/[&<>'"]/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[s]))}
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+load();
 </script>
 </body>
 </html>
