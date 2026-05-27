@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FORTITUDINE OS V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;--panel:#141414;--panel2:#1f1f1f;--border:#303030;--text:#f2eee8;
+  --muted:#9b968e;--faint:#5e5952;--gold:#d7b56d;--gold2:#8b6d3a;
+  --career:#1d9e75;--family:#d85a30;--health:#0f8a6e;--finance:#378add;
+  --creative:#7f77dd;--recovery:#ba7517;--spiritual:#c8a96e;--admin:#777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+.app{max-width:900px;margin:0 auto;padding:22px 16px 80px}
+.header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:16px}
+.logo{font-family:'Bebas Neue';font-size:42px;letter-spacing:.14em;color:white;background:#0b4bc0;padding:0 6px;line-height:1}
+.sub{font-family:'DM Mono';font-size:10px;letter-spacing:.22em;color:var(--faint);margin-top:6px}
+.date{font-family:'DM Mono';font-size:11px;color:var(--faint);text-align:right}
+.xp{display:inline-block;margin-top:8px;border:1px solid var(--gold2);border-radius:18px;color:var(--gold);font-family:'DM Mono';font-size:11px;padding:5px 12px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.nav button{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:22px;padding:9px 14px;font-family:'DM Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.nav button.active{background:var(--gold);color:#050505;border-color:var(--gold);font-weight:700}
+.section{display:none}.section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}
+.card-title{font-family:'Bebas Neue';font-size:30px;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
+.label{font-family:'DM Mono';font-size:10px;color:var(--faint);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.help{font-size:13px;color:var(--muted);line-height:1.6}
+.row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:11px 12px;font-family:'DM Sans';font-size:14px;outline:none}
+textarea{resize:vertical;min-height:70px;line-height:1.5}
+button.btn{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer}
+button.primary{background:var(--gold);color:#050505;border-color:var(--gold);font-weight:700}
+button.danger{border-color:#7a2d2d;color:#ff8b8b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.metric{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px}
+.metric-label{font-family:'DM Mono';font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+.metric-value{font-family:'Bebas Neue';font-size:32px;letter-spacing:.05em;color:var(--text)}
+.slot{display:grid;grid-template-columns:72px 1fr;gap:10px;margin-bottom:8px;align-items:start}
+.time{font-family:'DM Mono';font-size:12px;color:var(--faint);padding-top:12px}
+.slot-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;cursor:pointer;min-height:62px}
+.slot-card:hover{border-color:var(--gold2)}
+.slot-summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-family:'DM Mono';font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:3px 8px;color:#050505;font-weight:700}
+.activity{font-size:14px;color:var(--text);line-height:1.45;margin-top:8px}
+.empty{font-size:12px;color:var(--faint);font-family:'DM Mono'}
+.editor{display:none;margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.slot-card.editing .editor{display:block}
+.slot-card.editing{border-color:var(--gold2)}
+.slot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.summary-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.summary-row:last-child{border-bottom:none}
+.bar-wrap{height:7px;background:#0c0c0c;border-radius:8px;overflow:hidden;flex:1}
+.bar{height:100%;border-radius:8px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.mission{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding:10px 0}
+.mission:last-child{border-bottom:none}
+.mission input{width:auto;accent-color:var(--gold)}
+.mission-title{font-size:14px}
+.mission-meta{font-family:'DM Mono';font-size:10px;color:var(--faint);margin-top:3px}
+@media(max-width:600px){
+  .logo{font-size:36px}
+  .slot{grid-template-columns:56px 1fr}
+  .time{font-size:11px}
+  .card-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="logo">FORTITUDINE</div>
+      <div class="sub">OS V2 · ALIGNMENT OVER BUSYNESS</div>
+    </div>
+    <div>
+      <div class="date" id="todayDate"></div>
+      <div class="xp"><span id="xp">0</span> XP</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="showSection('morning',this)">Morning</button>
+    <button onclick="showSection('missions',this)">Missions</button>
+    <button onclick="showSection('planner',this)">Planner</button>
+    <button onclick="showSection('time',this)">15 Min</button>
+    <button onclick="showSection('evening',this)">Evening</button>
+    <button onclick="showSection('weekly',this)">Weekly</button>
+    <button onclick="showSection('pyramids',this)">Pyramids</button>
+  </div>
+
+  <section id="morning" class="section active">
+    <div class="card">
+      <div class="card-title">Morning Reset</div>
+      <p class="help">Land the plane before the day starts. This is not productivity pressure. This is mental grounding.</p>
+    </div>
+    <div class="card">
+      <div class="label">What is racing through my head?</div>
+      <textarea id="brainDump" placeholder="Dump the noise here..."></textarea>
+      <div class="label">Top 3 things that actually matter today</div>
+      <div class="row"><input id="top1" placeholder="1"></div>
+      <div class="row"><input id="top2" placeholder="2"></div>
+      <div class="row"><input id="top3" placeholder="3"></div>
+      <div class="label">One thing I can control today</div>
+      <input id="control" placeholder="Example: one 90-minute deep work block">
+      <div class="label" style="margin-top:12px">Grounding line</div>
+      <input id="grounding" value="My job today is not to solve my whole life. Just move forward.">
+      <div class="slot-actions">
+        <button class="btn primary" onclick="saveMorning()">Save Morning Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="missions" class="section">
+    <div class="card">
+      <div class="card-title">Daily Missions</div>
+      <p class="help">Small, executable quests connected to your pyramids. Keep them almost too easy to start.</p>
+    </div>
+    <div class="card">
+      <div class="label">Add mission</div>
+      <div class="row">
+        <input id="missionText" placeholder="Example: Send one job search follow-up" style="flex:2;min-width:220px">
+        <select id="missionCat" style="flex:1;min-width:140px">
+          <option>Career</option><option>Family</option><option>Health</option><option>Finance</option>
+          <option>Creative</option><option>Recovery</option><option>Spiritual</option><option>Admin</option>
+        </select>
+        <select id="missionMins" style="flex:1;min-width:120px">
+          <option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option>
+        </select>
+      </div>
+      <button class="btn primary" onclick="addMission()">Add Mission</button>
+    </div>
+    <div class="card">
+      <div class="label">Mission list</div>
+      <div id="missionList"></div>
+    </div>
+  </section>
+
+  <section id="planner" class="section">
+    <div class="card">
+      <div class="card-title">Daily Planner</div>
+      <p class="help">Simple planning for now. Choose the missions you want to place into your day, then log reality in the 15-minute timeline.</p>
+    </div>
+    <div class="card">
+      <div class="grid">
+        <div class="metric"><div class="metric-label">Morning focus</div><div class="small" id="planTop1">Not set</div></div>
+        <div class="metric"><div class="metric-label">Main controllable</div><div class="small" id="planControl">Not set</div></div>
+        <div class="metric"><div class="metric-label">Missions today</div><div class="metric-value" id="missionCount">0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="time" class="section">
+    <div class="card">
+      <div class="card-title">15-Minute Review</div>
+      <p class="help">Tap the actual time slot. Choose the pyramid. Type or use your iPhone keyboard mic to say what you actually did. Save. The block updates right there.</p>
+    </div>
+    <div class="card">
+      <div class="label">Today’s 15-minute blocks</div>
+      <div id="timeline"></div>
+    </div>
+    <div class="card">
+      <div class="label">Today’s time by pyramid</div>
+      <div id="timeSummary"></div>
+    </div>
+  </section>
+
+  <section id="evening" class="section">
+    <div class="card">
+      <div class="card-title">Evening Shutdown</div>
+      <p class="help">Close loops. Do not solve tomorrow tonight.</p>
+    </div>
+    <div class="card">
+      <div class="label">Biggest win today</div>
+      <input id="win" placeholder="One win">
+      <div class="label" style="margin-top:12px">What drained me?</div>
+      <textarea id="drain" placeholder="Be honest, no judgement."></textarea>
+      <div class="label">What needs attention tomorrow?</div>
+      <input id="tomorrow" placeholder="One thing">
+      <div class="label" style="margin-top:12px">What can I stop carrying tonight?</div>
+      <textarea id="release" placeholder="Put it down here."></textarea>
+      <div class="slot-actions">
+        <button class="btn primary" onclick="saveEvening()">Save Evening Shutdown</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="weekly" class="section">
+    <div class="card">
+      <div class="card-title">Weekly Review</div>
+      <p class="help">This is the mirror. Did your time reflect the life you say you want?</p>
+    </div>
+    <div class="card">
+      <div class="label">This week’s time by pyramid</div>
+      <div id="weeklySummary"></div>
+    </div>
+    <div class="card">
+      <div class="label">Export / review data</div>
+      <button class="btn" onclick="copyWeekReview()">Copy Weekly Review</button>
+      <button class="btn danger" onclick="clearToday()">Clear Today’s Time Logs</button>
+    </div>
+  </section>
+
+  <section id="pyramids" class="section">
+    <div class="card">
+      <div class="card-title">Pyramids</div>
+      <p class="help">These are the life categories. The daily timeline proves where your energy actually went.</p>
+    </div>
+    <div class="card">
+      <div class="grid">
+        <div class="metric"><div class="metric-label">Career</div><div class="small">Income, purpose, leadership, future path.</div></div>
+        <div class="metric"><div class="metric-label">Family</div><div class="small">Reign, Mel, twins, home life, presence.</div></div>
+        <div class="metric"><div class="metric-label">Health</div><div class="small">Gym, sleep, food, energy, recovery.</div></div>
+        <div class="metric"><div class="metric-label">Finance</div><div class="small">Runway, budget, earning, wealth building.</div></div>
+        <div class="metric"><div class="metric-label">Creative</div><div class="small">Ideas, building, art, expression, curiosity.</div></div>
+        <div class="metric"><div class="metric-label">Recovery</div><div class="small">Rest, decompression, meditation, nervous system.</div></div>
+        <div class="metric"><div class="metric-label">Spiritual</div><div class="small">Faith, values, meaning, gratitude, grounding.</div></div>
+        <div class="metric"><div class="metric-label">Admin</div><div class="small">Household operations, logistics, email, errands.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const CATS = {
+  Career:'var(--career)', Family:'var(--family)', Health:'var(--health)', Finance:'var(--finance)',
+  Creative:'var(--creative)', Recovery:'var(--recovery)', Spiritual:'var(--spiritual)', Admin:'var(--admin)'
+};
+const state = {
+  xp: Number(localStorage.getItem('fort_xp') || 0),
+  logs: JSON.parse(localStorage.getItem('fort_logs') || '{}'),
+  missions: JSON.parse(localStorage.getItem('fort_missions') || '[]'),
+  morning: JSON.parse(localStorage.getItem('fort_morning') || '{}'),
+  evening: JSON.parse(localStorage.getItem('fort_evening') || '{}')
+};
+
+function dateKey(d=new Date()){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,'0')+"-"+String(d.getDate()).padStart(2,'0');
+}
+function weekKey(d=new Date()){
+  const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(),0,1));
+  const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1)/7);
+  return tmp.getUTCFullYear()+"-W"+String(weekNo).padStart(2,'0');
+}
+function saveAll(){
+  localStorage.setItem('fort_xp', state.xp);
+  localStorage.setItem('fort_logs', JSON.stringify(state.logs));
+  localStorage.setItem('fort_missions', JSON.stringify(state.missions));
+  localStorage.setItem('fort_morning', JSON.stringify(state.morning));
+  localStorage.setItem('fort_evening', JSON.stringify(state.evening));
+}
+function addXP(n){state.xp += n; document.getElementById('xp').textContent = state.xp; saveAll();}
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(id==='weekly') renderWeekly();
+}
+function escapeHtml(str){
+  return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+function timeLabel(slot){
+  const start = 6*60 + slot*15;
+  const h = Math.floor(start/60);
+  const m = start%60;
+  const h12 = h > 12 ? h - 12 : h;
+  return h12 + ":" + String(m).padStart(2,'0') + (h >= 12 ? 'pm' : 'am');
+}
+function todayLogs(){
+  const key = dateKey();
+  if(!state.logs[key]) state.logs[key] = {};
+  return state.logs[key];
+}
+function renderTimeline(){
+  const el = document.getElementById('timeline');
+  const logs = todayLogs();
+  let html = '';
+  for(let i=0;i<64;i++){
+    const log = logs[i] || {};
+    const cat = log.category || '';
+    const activity = log.activity || '';
+    const color = CATS[cat] || 'var(--border)';
+    const catOptions = Object.keys(CATS).map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('');
+    html += `
+      <div class="slot">
+        <div class="time">${timeLabel(i)}</div>
+        <div class="slot-card" id="slot-${i}" onclick="openSlot(${i}, event)">
+          <div class="slot-summary">
+            ${cat ? `<span class="badge" style="background:${color}">${cat}</span>` : `<span class="empty">Tap to log this block</span>`}
+          </div>
+          ${activity ? `<div class="activity">${escapeHtml(activity)}</div>` : ``}
+          <div class="editor" onclick="event.stopPropagation()">
+            <div class="row">
+              <select id="cat-${i}" style="flex:1;min-width:140px">${catOptions || Object.keys(CATS).map(c=>`<option>${c}</option>`).join('')}</select>
+            </div>
+            <div class="row">
+              <textarea id="act-${i}" placeholder="Type here or use the iPhone keyboard mic...">${escapeHtml(activity)}</textarea>
+            </div>
+            <div class="slot-actions">
+              <button class="btn primary" onclick="saveSlot(${i})">Save Block</button>
+              <button class="btn" onclick="closeSlot(${i})">Cancel</button>
+              <button class="btn danger" onclick="clearSlot(${i})">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  el.innerHTML = html;
+  renderTimeSummary();
+}
+function openSlot(i,event){
+  document.querySelectorAll('.slot-card').forEach(c=>c.classList.remove('editing'));
+  document.getElementById('slot-'+i).classList.add('editing');
+  setTimeout(()=> {
+    const ta = document.getElementById('act-'+i);
+    if(ta) ta.focus();
+  }, 50);
+}
+function closeSlot(i){document.getElementById('slot-'+i).classList.remove('editing');}
+function saveSlot(i){
+  const cat = document.getElementById('cat-'+i).value;
+  const activity = document.getElementById('act-'+i).value.trim();
+  if(!activity){ alert('Add what you actually did first.'); return; }
+  const logs = todayLogs();
+  const isNew = !logs[i];
+  logs[i] = {category:cat, activity, minutes:15, time:timeLabel(i)};
+  if(isNew) addXP(5);
+  saveAll();
+  renderTimeline();
+}
+function clearSlot(i){
+  const logs = todayLogs();
+  delete logs[i];
+  saveAll();
+  renderTimeline();
+}
+function summarizeLogs(logMap){
+  const totals = {};
+  Object.values(logMap || {}).forEach(log => {
+    if(!totals[log.category]) totals[log.category] = 0;
+    totals[log.category] += 15;
+  });
+  return totals;
+}
+function renderTimeSummary(){
+  const el = document.getElementById('timeSummary');
+  const totals = summarizeLogs(todayLogs());
+  const entries = Object.entries(totals);
+  if(!entries.length){el.innerHTML = '<p class="small">No time logged yet today.</p>'; return;}
+  const max = Math.max(...entries.map(e=>e[1]));
+  el.innerHTML = entries.map(([cat,mins])=>`
+    <div class="summary-row">
+      <span class="badge" style="background:${CATS[cat]};min-width:76px;text-align:center">${cat}</span>
+      <div class="bar-wrap"><div class="bar" style="width:${Math.round((mins/max)*100)}%;background:${CATS[cat]}"></div></div>
+      <span class="small" style="min-width:52px;text-align:right">${mins}m</span>
+    </div>
+  `).join('');
+}
+function saveMorning(){
+  state.morning[dateKey()] = {
+    brainDump:document.getElementById('brainDump').value,
+    top1:document.getElementById('top1').value,
+    top2:document.getElementById('top2').value,
+    top3:document.getElementById('top3').value,
+    control:document.getElementById('control').value,
+    grounding:document.getElementById('grounding').value
+  };
+  addXP(10); saveAll(); renderPlanner(); alert('Morning reset saved.');
+}
+function loadMorning(){
+  const m = state.morning[dateKey()] || {};
+  ['brainDump','top1','top2','top3','control','grounding'].forEach(id=>{
+    if(m[id] !== undefined) document.getElementById(id).value = m[id];
+  });
+}
+function saveEvening(){
+  state.evening[dateKey()] = {
+    win:document.getElementById('win').value,
+    drain:document.getElementById('drain').value,
+    tomorrow:document.getElementById('tomorrow').value,
+    release:document.getElementById('release').value
+  };
+  addXP(10); saveAll(); alert('Evening shutdown saved.');
+}
+function loadEvening(){
+  const e = state.evening[dateKey()] || {};
+  ['win','drain','tomorrow','release'].forEach(id=>{
+    if(e[id] !== undefined) document.getElementById(id).value = e[id];
+  });
+}
+function addMission(){
+  const text = document.getElementById('missionText').value.trim();
+  if(!text){alert('Add a mission first.');return;}
+  state.missions.push({
+    id:Date.now(), text,
+    category:document.getElementById('missionCat').value,
+    minutes:document.getElementById('missionMins').value,
+    done:false, date:dateKey()
+  });
+  document.getElementById('missionText').value='';
+  addXP(3); saveAll(); renderMissions(); renderPlanner();
+}
+function toggleMission(id){
+  const m = state.missions.find(x=>x.id===id);
+  if(m){m.done=!m.done; if(m.done)addXP(10); saveAll(); renderMissions(); renderPlanner();}
+}
+function renderMissions(){
+  const el = document.getElementById('missionList');
+  const today = state.missions.filter(m=>m.date===dateKey());
+  if(!today.length){el.innerHTML='<p class="small">No missions added yet today.</p>'; return;}
+  el.innerHTML = today.map(m=>`
+    <div class="mission">
+      <div style="display:flex;gap:10px">
+        <input type="checkbox" ${m.done?'checked':''} onchange="toggleMission(${m.id})">
+        <div>
+          <div class="mission-title" style="${m.done?'text-decoration:line-through;color:var(--faint)':''}">${escapeHtml(m.text)}</div>
+          <div class="mission-meta">${m.category} · ${m.minutes} min</div>
+        </div>
+      </div>
+      <span class="badge" style="background:${CATS[m.category]}">${m.category}</span>
+    </div>
+  `).join('');
+}
+function renderPlanner(){
+  const m = state.morning[dateKey()] || {};
+  document.getElementById('planTop1').textContent = m.top1 || 'Not set';
+  document.getElementById('planControl').textContent = m.control || 'Not set';
+  document.getElementById('missionCount').textContent = state.missions.filter(x=>x.date===dateKey()).length;
+}
+function renderWeekly(){
+  const wk = weekKey();
+  const merged = {};
+  Object.entries(state.logs).forEach(([date, logs])=>{
+    if(weekKey(new Date(date+'T12:00:00')) === wk){
+      Object.values(logs).forEach(log=>{
+        if(!merged[log.category]) merged[log.category]=0;
+        merged[log.category]+=15;
+      });
+    }
+  });
+  const el = document.getElementById('weeklySummary');
+  const entries = Object.entries(merged);
+  if(!entries.length){el.innerHTML='<p class="small">No logged blocks this week yet.</p>'; return;}
+  const max = Math.max(...entries.map(e=>e[1]));
+  el.innerHTML = entries.map(([cat,mins])=>`
+    <div class="summary-row">
+      <span class="badge" style="background:${CATS[cat]};min-width:76px;text-align:center">${cat}</span>
+      <div class="bar-wrap"><div class="bar" style="width:${Math.round((mins/max)*100)}%;background:${CATS[cat]}"></div></div>
+      <span class="small" style="min-width:70px;text-align:right">${Math.floor(mins/60)}h ${mins%60}m</span>
+    </div>
+  `).join('');
+}
+function copyWeekReview(){
+  const wk = weekKey();
+  let text = `FORTITUDINE Weekly Review ${wk}\n\n`;
+  Object.entries(state.logs).forEach(([date, logs])=>{
+    if(weekKey(new Date(date+'T12:00:00')) === wk){
+      text += `${date}\n`;
+      Object.values(logs).forEach(log=>{
+        text += `${log.time} | ${log.category} | ${log.activity}\n`;
+      });
+      text += '\n';
+    }
+  });
+  navigator.clipboard.writeText(text).then(()=>alert('Weekly review copied.'));
+}
+function clearToday(){
+  if(!confirm('Clear today’s 15-minute time logs?')) return;
+  delete state.logs[dateKey()];
+  saveAll();
+  renderTimeline();
+}
+function init(){
+  const d = new Date();
+  document.getElementById('todayDate').textContent = d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('xp').textContent = state.xp;
+  loadMorning(); loadEvening(); renderMissions(); renderPlanner(); renderTimeline();
+}
+init();
+</script>
+</body>
+</html>
